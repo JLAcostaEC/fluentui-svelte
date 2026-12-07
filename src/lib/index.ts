@@ -249,6 +249,11 @@ export { default as PipsPager } from './components/pips-pager/pips-pager.svelte'
 export type { PipsPagerProps, PipsPagerButtonVisibility } from './components/pips-pager/types.js';
 // End PipsPager Component
 
+// Start Portal Component
+export { default as Portal } from './components/portal/portal.svelte';
+export type { PortalProps } from './components/portal/types.js';
+// End Portal Component
+
 // Start ProgressBar Component
 export { default as ProgressBar } from './components/progress-bar/progress-bar.svelte';
 // End ProgressBar Component

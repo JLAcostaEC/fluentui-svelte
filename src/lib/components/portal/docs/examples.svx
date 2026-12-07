@@ -1,0 +1,97 @@
+<script lang="ts">
+  import { I18nMarkupMessage } from '@jlacostaec/paraglide-markup-svelte';
+  import { Portal, ToggleSwitch } from '#lib/index.js';
+  import Showcase from '#site/components/showcase/showcase.svelte';
+  import { m } from '#i18n/messages.js';
+
+  let showTarget = $state(false);
+  let disabled = $state(false);
+  let mount = $state<HTMLElement>();
+
+  const selectorCode = `<script>
+  import { Portal, ToggleSwitch } from 'fluentui-svelte';
+
+  let showTarget = $state(false);
+<\/script>
+
+<ToggleSwitch bind:checked={showTarget} label="Show the target" />
+<Portal mountNode="#portal-target">
+  <p>Waits for #portal-target.</p>
+</Portal>
+{#if showTarget}
+  <div id="portal-target"></div>
+{/if}`;
+
+  const disabledCode = `<script>
+  import { Portal, ToggleSwitch } from 'fluentui-svelte';
+
+  let disabled = $state(false);
+  let mount = $state();
+<\/script>
+
+<ToggleSwitch bind:checked={disabled} label="Disabled" />
+<Portal mountNode={mount} {disabled}>
+  <p>Moves between the boxes.</p>
+</Portal>
+<div bind:this={mount}></div>`;
+</script>
+
+### {m.portal_selector_title()}
+
+<p><I18nMarkupMessage message={m.portal_selector_description} /></p>
+
+<Showcase columns={1} code={selectorCode} minHeight="0" disablePanZoom showOverflow fluid>
+  <div class="stack">
+    <ToggleSwitch bind:checked={showTarget} label="Show the target" />
+    <figure>
+      <div class="box">
+        <Portal mountNode="#portal-target">
+          <p class="content">Waits for #portal-target.</p>
+        </Portal>
+      </div>
+      <figcaption>Declared here</figcaption>
+    </figure>
+    {#if showTarget}
+      <figure>
+        <div class="box" id="portal-target"></div>
+        <figcaption><code>#portal-target</code></figcaption>
+      </figure>
+    {/if}
+  </div>
+</Showcase>
+
+### {m.portal_disabled_title()}
+
+<p><I18nMarkupMessage message={m.portal_disabled_description} /></p>
+
+<Showcase columns={1} code={disabledCode} minHeight="0" disablePanZoom showOverflow fluid>
+  <div class="stack">
+    <ToggleSwitch bind:checked={disabled} label="Disabled" />
+    <figure>
+      <div class="box">
+        <Portal mountNode={mount} {disabled}>
+          <p class="content">Moves between the boxes.</p>
+        </Portal>
+      </div>
+      <figcaption>Declared here</figcaption>
+    </figure>
+    <figure>
+      <div class="box" bind:this={mount}></div>
+      <figcaption><code>mountNode</code></figcaption>
+    </figure>
+  </div>
+</Showcase>
+
+<style>
+  figure { margin: 0; width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+  .stack { display: flex; flex-direction: column; align-items: center; gap: 1rem; width: 100%; max-width: 24rem; margin: auto; }
+  .box {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 4rem;
+    padding: 0.75rem;
+    border: 1px dashed var(--fs-control-strong-stroke-default);
+    border-radius: var(--fs-control-border-radius);
+  }
+  .content { margin: 0; color: var(--fs-text-primary); }
+</style>

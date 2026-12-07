@@ -1,0 +1,65 @@
+<script lang="ts">
+  import { I18nMarkupMessage } from '@jlacostaec/paraglide-markup-svelte';
+  import { Portal } from '#lib/index.js';
+  import StatusBadge from '#site/components/status-badge/status-badge.svelte';
+  import DocsActions from '#site/components/docs/docs-actions.svelte';
+  import Showcase from '#site/components/showcase/showcase.svelte';
+  import { m } from '#i18n/messages.js';
+
+  let mount = $state<HTMLElement>();
+</script>
+
+# Portal <StatusBadge />
+
+<p><I18nMarkupMessage message={m.portal_description} /></p>
+
+<DocsActions />
+
+<Showcase columns={2} minHeight="0" disablePanZoom showOverflow fluid>
+  <figure>
+    <div class="box">
+      <Portal mountNode={mount}>
+        <p class="content">Declared in the first box.</p>
+      </Portal>
+    </div>
+    <figcaption>Declared here</figcaption>
+  </figure>
+  <figure>
+    <div class="box" bind:this={mount}></div>
+    <figcaption><code>mountNode</code></figcaption>
+  </figure>
+</Showcase>
+
+## {m.global_usage()}
+
+<p><I18nMarkupMessage message={m.portal_usage_description} /></p>
+
+```svelte
+<script>
+  import { Portal } from 'fluentui-svelte';
+
+  let mount = $state();
+</script>
+
+<Portal>
+  <p>Rendered at the end of the body.</p>
+</Portal>
+
+<Portal mountNode={mount}>
+  <p>Rendered in the element below.</p>
+</Portal>
+<div bind:this={mount}></div>
+```
+
+<style>
+  figure { margin: 0; width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+  .box {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 4rem;
+    padding: 0.75rem;
+    border: 1px dashed var(--fs-control-strong-stroke-default);
+    border-radius: var(--fs-control-border-radius);
+  }
+  .content { margin: 0; color: var(--fs-text-primary); }
+</style>

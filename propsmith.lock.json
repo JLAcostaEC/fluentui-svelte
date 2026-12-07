@@ -3724,6 +3724,26 @@
       },
       "source": "src/lib/components/pips-pager/types.ts#PipsPagerProps.wrap"
     },
+    "generated_fs_portal_props_props_children": {
+      "en": "a742d115",
+      "locales": {},
+      "source": "src/lib/components/portal/types.ts#PortalProps.children"
+    },
+    "generated_fs_portal_props_props_disabled": {
+      "en": "1fdfc493",
+      "locales": {},
+      "source": "src/lib/components/portal/types.ts#PortalProps.disabled"
+    },
+    "generated_fs_portal_props_props_mount_node": {
+      "en": "bd99c117",
+      "locales": {},
+      "source": "src/lib/components/portal/types.ts#PortalProps.mountNode"
+    },
+    "generated_fs_portal_props_props_ref": {
+      "en": "9beb767d",
+      "locales": {},
+      "source": "src/lib/components/portal/types.ts#PortalProps.ref"
+    },
     "generated_fs_progress_bar_props_props_class": {
       "en": "d374eae3",
       "locales": {

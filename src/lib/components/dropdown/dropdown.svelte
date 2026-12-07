@@ -253,7 +253,7 @@
 		{disabled}
 		class={['fs-dropdown-button', hasValue && 'has-value', buttonAttributes?.class]}
 	>
-		{displayLabel}
+		{displayLabel || '\u200b'}
 	</button>
 
 	<!-- The field of the form: submitted, validated and reset like any select input,
@@ -365,10 +365,10 @@
 		& .fs-dropdown-button {
 			all: unset;
 			width: 100%;
-			padding: 0.275rem 2.2rem 0.4rem 0.713rem;
+			padding: 0.375rem 2.2rem 0.375rem 0.713rem;
 			border-radius: inherit;
 			font-size: var(--fs-body-font-size);
-			color: var(--fs-text-primary);
+			line-height: var(--fs-body-line-height);
 			display: flex;
 			align-items: center;
 			gap: 0.5rem;

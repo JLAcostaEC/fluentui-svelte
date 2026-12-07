@@ -483,10 +483,10 @@ A text field and a dropdown that give people a way to choose several options fro
 
 <style>
 	.fs-tagpicker {
-		--tp-min-height: 2rem;
 		--tp-group-pad: 0.375rem;
 		--tp-gap: 0.25rem;
 		--tp-input-pad: 0.375rem;
+		--tp-input-font-size: var(--fs-body-font-size);
 		--tp-icon: 1rem;
 		--tp-icon-gap: 0.125rem;
 
@@ -494,18 +494,20 @@ A text field and a dropdown that give people a way to choose several options fro
 		box-sizing: border-box;
 		inline-size: 100%;
 		min-inline-size: 15.625rem;
+		font-size: var(--fs-body-font-size);
+		line-height: var(--fs-body-line-height);
 		&.size-large {
-			--tp-min-height: 2.5rem;
 			--tp-group-pad: 0.5rem;
 			--tp-gap: 0.375rem;
 			--tp-input-pad: 0.625rem;
+			--tp-input-font-size: var(--fs-subtitle2-font-size);
 			--tp-icon: 1.25rem;
 		}
 		&.size-extra-large {
-			--tp-min-height: 2.75rem;
 			--tp-group-pad: 0.5rem;
 			--tp-gap: 0.375rem;
 			--tp-input-pad: 0.75rem;
+			--tp-input-font-size: var(--fs-subtitle2-font-size);
 			--tp-icon: 1.5rem;
 			--tp-icon-gap: 0.375rem;
 		}
@@ -518,7 +520,6 @@ A text field and a dropdown that give people a way to choose several options fro
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		box-sizing: border-box;
-		min-block-size: var(--tp-min-height);
 		padding-inline: 0.75rem;
 		border-radius: var(--fs-control-border-radius);
 		background: var(--fs-control-fill-default);
@@ -667,8 +668,8 @@ A text field and a dropdown that give people a way to choose several options fro
 		border: none;
 		outline: none;
 		color: var(--fs-text-primary);
-		font-family: inherit;
-		font-size: var(--fs-body2-font-size);
+		font: inherit;
+		font-size: var(--tp-input-font-size);
 		&::placeholder {
 			color: var(--fs-text-secondary);
 		}
@@ -682,24 +683,24 @@ A text field and a dropdown that give people a way to choose several options fro
 		display: flex;
 		align-items: center;
 		align-self: start;
-		block-size: var(--tp-min-height);
+		padding-block: calc(var(--tp-input-pad) - 0.25rem);
 		color: var(--fs-text-secondary);
 		/* The control sits above the border mask, and the action must stay clickable. */
 		z-index: 2;
-		/* The action sits inside the control, whatever size its own button has. */
+		/* Match the first row of the field. */
 		& :global(.fs-button) {
-			block-size: calc(var(--tp-min-height) - 0.25rem);
 			border-radius: var(--tp-action-radius);
-			padding-block: 0;
+			padding-block: 0.25rem;
 			font-size: var(--fs-body2-font-size);
-			line-height: var(--fs-body2-line-height);
+			line-height: inherit;
 		}
 	}
 	/* The arrow behaves like a subtle button. Its negative margins keep the icon where it was. */
 	.chevron {
 		display: flex;
 		margin-inline: calc(var(--tp-icon-gap) - 0.25rem) -0.25rem;
-		padding: 0.25rem;
+		padding-block: calc(0.25rem + (1lh - var(--tp-icon)) / 2);
+		padding-inline: 0.25rem;
 		border-radius: var(--tp-action-radius);
 		cursor: pointer;
 		&:hover {

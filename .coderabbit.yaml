@@ -172,7 +172,7 @@ reviews:
       enabled: true
     shellcheck:
       enabled: true
-    osv-scanner:
+    osvScanner:
       enabled: true
     github-checks:
       enabled: true

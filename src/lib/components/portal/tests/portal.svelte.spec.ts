@@ -41,6 +41,38 @@ describe('mount node', () => {
 		await expect.poll(() => portal().parentElement).toBe(later);
 	});
 
+	it('finds an existing element when its attributes match the selector', async () => {
+		const target = append('pending');
+		const screen = await render(Portal, { 'data-testid': 'portal', mountNode: '#target', children });
+		expect(screen.container.contains(portal())).toBe(true);
+		target.id = 'target';
+		await expect.poll(() => portal().parentElement).toBe(target);
+	});
+
+	it('keeps a connected target when mounting changes its selector match', async () => {
+		const first = append('first');
+		const second = append('second');
+		await render(Portal, { 'data-testid': 'portal', mountNode: '#first:empty, #second:empty', children });
+		await expect.poll(() => portal().parentElement).toBe(first);
+		const mounted = portal();
+		second.classList.add('changed');
+		await new Promise(requestAnimationFrame);
+		expect(portal()).toBe(mounted);
+		expect(portal().parentElement).toBe(first);
+
+		first.remove();
+		await expect.poll(() => portal().parentElement).toBe(second);
+	});
+
+	it('skips matches inside its own content', async () => {
+		const content = createRawSnippet(() => ({ render: () => '<div class="target">Inside</div>' }));
+		const screen = await render(Portal, { 'data-testid': 'portal', mountNode: '.target', children: content });
+		expect(screen.container.contains(portal())).toBe(true);
+		const target = append('external');
+		target.className = 'target';
+		await expect.poll(() => portal().parentElement).toBe(target);
+	});
+
 	it('follows a new mount node', async () => {
 		const first = append('first');
 		const second = append('second');

@@ -34,7 +34,7 @@ Wrap content that has to escape a clipped or stacked container, such as a custom
 
 ### Selector
 
-`mountNode` also takes a CSS selector. While it matches nothing, the content stays in place: it moves as soon as the element appears and comes back when it leaves.
+`mountNode` also takes a CSS selector. The content stays in place until an element appears or its attributes match. The portal keeps that element until it leaves the document or `mountNode` changes.
 
 ```svelte
 <script>

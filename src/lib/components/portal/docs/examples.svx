@@ -8,32 +8,32 @@
   let disabled = $state(false);
   let mount = $state<HTMLElement>();
 
-  const selectorCode = `<script>
+  const selectorCode = $derived(`<script>
   import { Portal, ToggleSwitch } from 'fluentui-svelte';
 
   let showTarget = $state(false);
 <\/script>
 
-<ToggleSwitch bind:checked={showTarget} label="Show the target" />
+<ToggleSwitch bind:checked={showTarget} label={${JSON.stringify(m.portal_show_target())}} />
 <Portal mountNode="#portal-target">
-  <p>Waits for #portal-target.</p>
+  <p>{${JSON.stringify(m.portal_selector_content())}}</p>
 </Portal>
 {#if showTarget}
   <div id="portal-target"></div>
-{/if}`;
+{/if}`);
 
-  const disabledCode = `<script>
+  const disabledCode = $derived(`<script>
   import { Portal, ToggleSwitch } from 'fluentui-svelte';
 
   let disabled = $state(false);
   let mount = $state();
 <\/script>
 
-<ToggleSwitch bind:checked={disabled} label="Disabled" />
+<ToggleSwitch bind:checked={disabled} label={${JSON.stringify(m.portal_disabled_title())}} />
 <Portal mountNode={mount} {disabled}>
-  <p>Moves between the boxes.</p>
+  <p>{${JSON.stringify(m.portal_disabled_content())}}</p>
 </Portal>
-<div bind:this={mount}></div>`;
+<div bind:this={mount}></div>`);
 </script>
 
 ### {m.portal_selector_title()}
@@ -42,14 +42,14 @@
 
 <Showcase columns={1} code={selectorCode} minHeight="0" disablePanZoom showOverflow fluid>
   <div class="stack">
-    <ToggleSwitch bind:checked={showTarget} label="Show the target" />
+    <ToggleSwitch bind:checked={showTarget} label={m.portal_show_target()} />
     <figure>
       <div class="box">
         <Portal mountNode="#portal-target">
-          <p class="content">Waits for #portal-target.</p>
+          <p class="content">{m.portal_selector_content()}</p>
         </Portal>
       </div>
-      <figcaption>Declared here</figcaption>
+      <figcaption>{m.portal_declared_here()}</figcaption>
     </figure>
     {#if showTarget}
       <figure>
@@ -66,14 +66,14 @@
 
 <Showcase columns={1} code={disabledCode} minHeight="0" disablePanZoom showOverflow fluid>
   <div class="stack">
-    <ToggleSwitch bind:checked={disabled} label="Disabled" />
+    <ToggleSwitch bind:checked={disabled} label={m.portal_disabled_title()} />
     <figure>
       <div class="box">
         <Portal mountNode={mount} {disabled}>
-          <p class="content">Moves between the boxes.</p>
+          <p class="content">{m.portal_disabled_content()}</p>
         </Portal>
       </div>
-      <figcaption>Declared here</figcaption>
+      <figcaption>{m.portal_declared_here()}</figcaption>
     </figure>
     <figure>
       <div class="box" bind:this={mount}></div>

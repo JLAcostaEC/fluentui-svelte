@@ -19,10 +19,10 @@
   <figure>
     <div class="box">
       <Portal mountNode={mount}>
-        <p class="content">Declared in the first box.</p>
+        <p class="content">{m.portal_declared_content()}</p>
       </Portal>
     </div>
-    <figcaption>Declared here</figcaption>
+    <figcaption>{m.portal_declared_here()}</figcaption>
   </figure>
   <figure>
     <div class="box" bind:this={mount}></div>

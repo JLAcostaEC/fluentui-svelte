@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getAllContexts, mount, unmount } from 'svelte';
+	import { getAllContexts, mount, unmount, untrack } from 'svelte';
 	import { RenderSoC } from '#internal';
 	import type { PortalProps } from './types.ts';
 
@@ -26,13 +26,20 @@
 			return;
 		}
 
-		// A selector is watched: the content moves when its element appears and comes back when it leaves.
 		const selector = mountNode;
-		const find = () => (host = document.querySelector(selector));
+		let target: Element | null = null;
+		const find = () => {
+			// Mounting can change whether selectors such as `:empty` match.
+			if (target && document.contains(target)) return;
+
+			const portal = untrack(() => ref);
+			target = Array.from(document.querySelectorAll(selector)).find((element) => !portal?.contains(element)) ?? null;
+			host = target;
+		};
 		find();
 
 		const observer = new MutationObserver(find);
-		observer.observe(document.body, { childList: true, subtree: true });
+		observer.observe(document, { attributes: true, childList: true, subtree: true });
 
 		return () => observer.disconnect();
 	});

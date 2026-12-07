@@ -154,7 +154,7 @@
 			font-weight: 600;
 			/* The feet reach over the neighbouring tabs, so the selected one paints above them. */
 			z-index: 1;
-			bottom: -2px;
+			bottom: calc(-1 * var(--fs-tab-view-active-overlap, 2px));
 		}
 		/*
 		 * The inverted corners a document tab has: instead of stopping square, each side curves out

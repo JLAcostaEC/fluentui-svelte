@@ -117,28 +117,24 @@
 <style>
 	.fs-tab-view {
 		display: flex;
-		/* The tabs grow up from the baseline of the strip, the way a document tab meets its page. */
 		align-items: flex-end;
 		font-family: var(--fs-font-family-base);
 		color: var(--fs-text-primary);
-		/* Read by every tab, so a height change ripples out of the root alone. */
 		--fs-tab-view-tab-height: 2.25rem;
-		/* The radius of the feet the selected tab curves out into, on either side of its base. */
 		--fs-tab-view-fillet: 0.4rem;
+		--fs-tab-view-active-overlap: 2px;
 		& .fs-tab-view-list {
 			display: flex;
 			align-items: stretch;
 			/* Room for the feet of the first and the last tab, which the scroll box would clip. */
 			padding-inline: calc(var(--fs-tab-view-fillet, 0.4rem) * 2);
+			/* Keep the active tab overlap inside the scroll box. */
+			padding-bottom: var(--fs-tab-view-active-overlap);
+			margin-bottom: calc(-1 * var(--fs-tab-view-active-overlap));
 			/* `equal` divides this, and a strip that outgrows it scrolls rather than wrapping. */
 			flex: 1 1 auto;
 			min-width: 0;
 			scrollbar-width: none;
-			/*
-			 * The hairline that tells one resting tab from the next. A selected or hovered tab draws
-			 * an edge of its own, so the line steps aside on either side of it. It lives here rather
-			 * than in the tab, which renders one element and so can never see its own sibling.
-			 */
 			& :global(.fs-tab-view-tab:not(.active):not(:hover) + .fs-tab-view-tab:not(.active):not(:hover)::before) {
 				content: '';
 				position: absolute;

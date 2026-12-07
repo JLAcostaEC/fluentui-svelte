@@ -136,7 +136,7 @@
 		{:else}
 			Pick a date
 		{/if}
-		<CalendarLtrRegular width="1rem" />
+		<CalendarLtrRegular width="1rem" height="1rem" />
 	</Button>
 	<!-- The field of the form: submitted, validated and reset like any date input, behind the
 	     button and out of the tab order, since the button is what people use. See `NativeField`. -->
@@ -187,6 +187,9 @@
 	.fs-calendar-date-picker {
 		position: relative;
 		inline-size: fit-content;
+		& :global(.fs-calendar-date-picker-button) {
+			padding-block: 0.375rem;
+		}
 		& .native-field {
 			position: absolute;
 			inset: 0;

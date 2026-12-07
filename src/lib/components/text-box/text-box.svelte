@@ -162,13 +162,21 @@ This is a implementation of Fluent UI TextBox component. The TextBox component i
 <style>
 	.fs-textbox {
 		--text-box-button-radius: var(--fs-control-border-radius);
+		--text-box-padding-block: 0.375rem;
+		--text-box-padding-inline: 0.375rem;
+		--text-box-edge-padding: 0.6875rem;
 
 		display: flex;
 		align-items: center;
 		position: relative;
+		font-size: var(--fs-body-font-size);
+		line-height: var(--fs-body-line-height);
 		border-radius: var(--fs-control-border-radius);
 		background: var(--fs-control-fill-default);
 		border: none;
+		& :is(input, .content-before, .content-after) {
+			padding: var(--text-box-padding-block) var(--text-box-padding-inline);
+		}
 		& input {
 			appearance: none;
 			background: transparent;
@@ -177,7 +185,7 @@ This is a implementation of Fluent UI TextBox component. The TextBox component i
 			margin: 0;
 			z-index: 1;
 			color: var(--fs-text-primary);
-			padding: 0.375rem 0.75rem;
+			font: inherit;
 			min-width: 2ch;
 			flex: 1 1 auto;
 			&::placeholder {
@@ -285,17 +293,6 @@ This is a implementation of Fluent UI TextBox component. The TextBox component i
 				background: var(--fs-control-stroke-default);
 			}
 		}
-		&:has(.content-before, .content-after) {
-			& input {
-				padding: 0.375rem 0.25rem;
-			}
-			& .content-before {
-				padding: 0.375rem 0.25rem 0.375rem 0.625rem;
-			}
-			& .content-after {
-				padding: 0.375rem 0.625rem 0.375rem 0.25rem;
-			}
-		}
 		& .content-before,
 		& .content-after {
 			display: flex;
@@ -319,28 +316,19 @@ This is a implementation of Fluent UI TextBox component. The TextBox component i
 			visibility: hidden;
 		}
 		&.text-box-size-small {
+			--text-box-padding-block: 0.25rem;
+			--text-box-padding-inline: 0.25rem;
 			--text-box-edge-padding: 0.5rem;
 			& :is(input, .content-after, .content-before) {
 				font-size: var(--fs-body2-font-size);
-				padding: 0.25rem;
-			}
-		}
-		&.text-box-size-medium {
-			--text-box-edge-padding: 0.6875rem;
-			font-size: var(--fs-body-font-size);
-			& :is(input, .content-after, .content-before) {
-				padding: 0.375rem;
-				font-size: var(--fs-body-font-size);
 			}
 		}
 		&.text-box-size-large {
+			--text-box-padding-block: 0.625rem;
+			--text-box-padding-inline: 0.625rem;
 			--text-box-edge-padding: 0.9375rem;
-			& :is(input, .content-after, .content-before) {
-				padding: 0.625rem 0.625rem;
+			& input {
 				font-size: var(--fs-subtitle2-font-size);
-			}
-			& :is(.content-after, .content-before) {
-				font-size: var(--fs-body-font-size);
 			}
 			& :global(.clear-button:last-of-type) {
 				margin-right: 0.3125rem;

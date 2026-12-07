@@ -630,10 +630,7 @@
 	.fs-color-picker .fields :global(.fs-textbox input),
 	.fs-color-picker .fields :global(select) {
 		font-family: var(--fs-font-family-base);
-		font-size: var(--fs-body2-font-size);
-		line-height: var(--fs-body2-line-height);
 		width: 100%;
-		height: 2rem;
 		box-sizing: border-box;
 	}
 

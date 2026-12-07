@@ -349,7 +349,7 @@
 		color: var(--fs-text-primary);
 		background: var(--fs-control-fill-default);
 		border: none;
-		padding: 1px;
+		padding: 0 1px;
 		cursor: pointer;
 		outline: none;
 		user-select: none;
@@ -387,7 +387,7 @@
 		& .picker-content {
 			display: flex;
 			align-items: center;
-			padding: 0.375rem 1.626rem 0.5rem 1.626rem;
+			padding: 0.375rem 1.626rem;
 			&:first-child {
 				padding-right: 2rem;
 			}

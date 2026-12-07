@@ -163,10 +163,11 @@
 			background: unset;
 			appearance: base-select;
 			width: 100%;
-			height: 100%;
-			padding: 0.25rem 2.2rem 0.25rem 0.8rem;
+			padding: 0.375rem 2.2rem 0.375rem 0.8rem;
 			border: none;
+			font-family: inherit;
 			font-size: var(--fs-body-font-size);
+			line-height: var(--fs-body-line-height);
 			color: var(--fs-text-secondary);
 			cursor: pointer;
 			outline: none;
@@ -194,6 +195,9 @@
 			&[multiple] {
 				padding: 0.3rem;
 			}
+			& > button {
+				font: inherit;
+			}
 			&:global(.popover-up)::picker(select) {
 				border-radius: var(--fs-control-border-radius) var(--fs-control-border-radius) 0 0;
 			}
@@ -213,6 +217,10 @@
 		& selectedcontent :global(:has(.value-text) :not(.value-text)),
 		& selectedcontent :global(.checkmark) {
 			display: none;
+		}
+		& selectedcontent :global(.option-content) {
+			padding: 0;
+			font-size: inherit;
 		}
 		&:global(:has(.fs-dropdown-select-option:checked) .fs-dropdown-select-option:not(:checked) .option-content) {
 			/* Calc padding + checkmark width + gap */

@@ -1,5 +1,17 @@
 # fluentui-svelte
 
+## 0.9.0
+
+### Minor Changes
+
+- feat: add the `Portal` component ([#173](https://github.com/JLAcostaEC/fluentui-svelte/pull/173))
+
+### Patch Changes
+
+- fix: preserve the active tab overlap ([#175](https://github.com/JLAcostaEC/fluentui-svelte/pull/175))
+
+- fix: Match input controls heights to TextBox ([#174](https://github.com/JLAcostaEC/fluentui-svelte/pull/174))
+
 ## 0.8.3
 
 ### Patch Changes

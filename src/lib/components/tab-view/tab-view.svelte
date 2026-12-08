@@ -123,14 +123,14 @@
 		--fs-tab-view-tab-height: 2.25rem;
 		--fs-tab-view-fillet: 0.4rem;
 		--fs-tab-view-active-overlap: 2px;
+		/* Keep the active tab overlap inside the scroll box. */
+		padding-bottom: var(--fs-tab-view-active-overlap);
+		margin-bottom: calc(-1 * var(--fs-tab-view-active-overlap));
 		& .fs-tab-view-list {
 			display: flex;
 			align-items: stretch;
 			/* Room for the feet of the first and the last tab, which the scroll box would clip. */
 			padding-inline: calc(var(--fs-tab-view-fillet, 0.4rem) * 2);
-			/* Keep the active tab overlap inside the scroll box. */
-			padding-bottom: var(--fs-tab-view-active-overlap);
-			margin-bottom: calc(-1 * var(--fs-tab-view-active-overlap));
 			/* `equal` divides this, and a strip that outgrows it scrolls rather than wrapping. */
 			flex: 1 1 auto;
 			min-width: 0;

@@ -1,5 +1,11 @@
 # fluentui-svelte
 
+## 0.9.1
+
+### Patch Changes
+
+- fix(TabView): preserve the active tab overlap (wrapper) ([#178](https://github.com/JLAcostaEC/fluentui-svelte/pull/178))
+
 ## 0.9.0
 
 ### Minor Changes

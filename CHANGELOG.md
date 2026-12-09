@@ -1,5 +1,11 @@
 # fluentui-svelte
 
+## 0.9.2
+
+### Patch Changes
+
+- fix: update deps ([`230a1b4`](https://github.com/JLAcostaEC/fluentui-svelte/commit/230a1b479f20ac5d5028ed069b6efa8ff2baae7a))
+
 ## 0.9.1
 
 ### Patch Changes

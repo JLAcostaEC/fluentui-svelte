@@ -62,6 +62,7 @@
     ```
 -->
 <Button
+	aria-describedby={secondaryContent ? `${id}-secondary-content` : undefined}
 	{...attributes}
 	{disabled}
 	appearance="subtle"
@@ -76,11 +77,10 @@
 	aria-checked={checked}
 	role="menuitemradio"
 	style="{attributes.style ?? ''}; --margin-left: {hasIcons && !Icon ? 1.5 : 0}rem;"
-	aria-label={secondaryContent ? `${secondaryContent}, Use ${secondaryContent}` : undefined}
 	class="fs-menu-item-radio {hasIcons ? 'align' : ''} {checked ? 'checked' : ''} {classes}"
 	bind:ref
 >
-	<span class="label" aria-label="{secondaryContent}, Use {secondaryContent}">
+	<span class="label">
 		<CheckmarkFilled class="indicator" />
 		{#if Icon}
 			<RenderSoC SoC={Icon} args={{ class: 'menu-item-icon' }} />
@@ -95,7 +95,7 @@
 		{/if}
 	</span>
 	{#if secondaryContent}
-		<span class="secondary-content" aria-hidden="true">{secondaryContent}</span>
+		<span id="{id}-secondary-content" class="secondary-content" aria-hidden="true">{secondaryContent}</span>
 	{/if}
 </Button>
 

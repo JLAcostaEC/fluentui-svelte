@@ -200,3 +200,20 @@ describe('MenuDivider', () => {
 		await expect.element(el).toBeInTheDocument();
 	});
 });
+
+describe('secondaryContent', () => {
+	it.each([
+		['menuitem', 'Save', 'Ctrl+S'],
+		['menuitemcheckbox', 'Ruler', 'Ctrl+R'],
+		['menuitemradio', 'Fit', 'Ctrl+0'],
+		['menuitemcheckbox', 'Word wrap', 'Alt+Z']
+	] as const)(
+		'keeps the visible label as the %s name and describes it with the shortcut',
+		async (role, name, shortcut) => {
+			render(MenuTestWrapper, { open: true, variant: 'shortcut' });
+			const el = page.getByRole(role, { name, exact: true });
+			await expect.element(el).toBeInTheDocument();
+			await expect.element(el).toHaveAccessibleDescription(shortcut);
+		}
+	);
+});

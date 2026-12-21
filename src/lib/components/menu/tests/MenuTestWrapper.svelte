@@ -7,6 +7,7 @@
 		MenuItem,
 		MenuItemCheckbox,
 		MenuItemRadio,
+		MenuItemSwitch,
 		MenuGroup,
 		MenuDivider,
 		Button
@@ -36,7 +37,7 @@
 		checkedValues?: Record<string, string[]>;
 		onOpenChange?: (e: Event, open: boolean) => void;
 		onCheckedValueChange?: (e: Event, values: Record<string, string[]>) => void;
-		variant?: 'items' | 'checkbox' | 'radio' | 'group';
+		variant?: 'items' | 'checkbox' | 'radio' | 'group' | 'shortcut';
 		/** The header of the group variant. */
 		groupHeader?: string;
 		positionConfig?: MenuProps['positionConfig'];
@@ -76,6 +77,11 @@
 				<MenuGroup header={groupHeader}>
 					<MenuItem>Grouped</MenuItem>
 				</MenuGroup>
+			{:else if variant === 'shortcut'}
+				<MenuItem secondaryContent="Ctrl+S">Save</MenuItem>
+				<MenuItemCheckbox name="view" value="ruler" secondaryContent="Ctrl+R">Ruler</MenuItemCheckbox>
+				<MenuItemRadio name="zoom" value="fit" secondaryContent="Ctrl+0">Fit</MenuItemRadio>
+				<MenuItemSwitch name="wrap" value="on" secondaryContent="Alt+Z">Word wrap</MenuItemSwitch>
 			{/if}
 		</MenuList>
 	</MenuPopover>

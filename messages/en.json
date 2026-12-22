@@ -80,6 +80,8 @@
 	"asb_multiselect_title": "Multiselect",
 	"asb_open_on_focus_description": "Use the {#code}openOnFocus{/code} prop to show suggestions as soon as the text box receives focus, before anything is typed.",
 	"asb_open_on_focus_title": "Open on focus",
+	"asb_shortcut_description": "Use {#code}contentAfter{/code} to show a keyboard shortcut hint, such as {#code}Ctrl+K{/code}, at the end of the text box. {#code}contentBefore{/code} places content at the start. Both take a string, a snippet or a component.",
+	"asb_shortcut_title": "Shortcut hint",
 	"asb_suggestions_description": "Suggestions are provided as {#code}AutoSuggestBoxOption{/code} a children of the {#code}AutoSuggestBox{/code}. As the user types, matching options will be shown.",
 	"asb_virtualization_description": "Window large suggestion sets by connecting {#code}AutoSuggestBox{/code} to a virtual list through the {#code}virtualizer{/code} prop.",
 	"asb_virtualization_filtering_description": "A virtualized list must filter its source data itself and report the filtered length through virtualizer.size.",

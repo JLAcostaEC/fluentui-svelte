@@ -1,7 +1,7 @@
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-import { AutoSuggestBoxOption } from '#lib/index.js';
+import { AutoSuggestBox, AutoSuggestBoxOption } from '#lib/index.js';
 import AutoSuggestBoxTestWrapper from './AutoSuggestBoxTestWrapper.svelte';
 
 const combobox = () => page.getByRole('combobox');
@@ -415,5 +415,13 @@ describe('AutoSuggestBoxOption', () => {
 		await expect(render(AutoSuggestBoxOption, { index: 0 })).rejects.toThrow(
 			'AutoSuggestOption must be used within an AutoSuggestBox'
 		);
+	});
+});
+
+describe('content around the input', () => {
+	it('renders a shortcut hint after the input', async () => {
+		render(AutoSuggestBox, { contentAfter: 'Ctrl+K', 'aria-label': 'Search' });
+		await expect.element(page.getByText('Ctrl+K')).toBeInTheDocument();
+		await expect.element(combobox()).toHaveAccessibleName('Search');
 	});
 });

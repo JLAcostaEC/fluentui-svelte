@@ -18,6 +18,11 @@
   let filteredPeople = $state.raw(people);
   let selectedOptions = $state<{ id: string; value: string }[]>([]);
 
+  const shortcutCode = `
+<AutoSuggestBox placeholder="Search" contentAfter="Ctrl+K">
+  ...
+</AutoSuggestBox>`;
+
   const openOnFocusCode = `
 <AutoSuggestBox openOnFocus placeholder="Choose a fruit...">
   {#each fruits as fruit, index (fruit.id)}
@@ -115,6 +120,18 @@
     <AutoSuggestBox shape="square" aria-label="square" placeholder="square" />
     <AutoSuggestBox shape="circular" aria-label="circular" placeholder="circular" />
   </div>
+</Showcase>
+
+### {m.asb_shortcut_title()}
+
+<p><I18nMarkupMessage message={m.asb_shortcut_description} /></p>
+
+<Showcase columns={1} code={shortcutCode} minHeight="0" disablePanZoom showOverflow>
+  <AutoSuggestBox placeholder="Search" contentAfter="Ctrl+K">
+    {#each fruits as fruit, index (fruit.id)}
+      <AutoSuggestBoxOption {index} id={fruit.id} value={fruit.name}>{fruit.name}</AutoSuggestBoxOption>
+    {/each}
+  </AutoSuggestBox>
 </Showcase>
 
 ### {m.asb_open_on_focus_title()}

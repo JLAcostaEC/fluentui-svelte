@@ -1,0 +1,21 @@
+<script lang="ts">
+  import { I18nMarkupMessage } from '@jlacostaec/paraglide-markup-svelte';
+  import { m } from '#i18n/messages.js';
+</script>
+
+## {m.global_component_props()}
+
+<!-- DO NOT EDIT THIS SECTION (propsmith generated) -->
+<!-- props:AvatarGroupProps -->
+
+| Name             | Type                           | Default                                                      | Description                                                                              |
+| ---------------- | ------------------------------ | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| `items`          | `AvatarProps[]`                |                                                              | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_items} />`          |
+| `max`            | `number`                       | `items.length`                                               | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_max} />`            |
+| `size`           | `number`                       | `32`                                                         | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_size} />`           |
+| `layout`         | `'stack'` &#124; `'spread'`    | `'stack'`                                                    | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_layout} />`         |
+| `overflowLabel`  | `(names: string[]) => string`  | `` (names) => `${names.length} more: ${names.join(', ')}` `` | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_overflow_label} />` |
+| `ref` _bindable_ | `HTMLDivElement` &#124; `null` |                                                              | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_ref} />`            |
+| HTML Attributes  |                                |                                                              |                                                                                          |
+
+<!-- /props:AvatarGroupProps -->

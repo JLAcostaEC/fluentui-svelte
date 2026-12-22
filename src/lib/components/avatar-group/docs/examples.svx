@@ -1,0 +1,76 @@
+<script lang="ts">
+  import { AvatarGroup } from '#lib/index.js';
+  import Showcase from '#site/components/showcase/showcase.svelte';
+  import { m } from '#i18n/messages.js';
+  import { I18nMarkupMessage } from '@jlacostaec/paraglide-markup-svelte';
+
+  const team = [
+    { name: 'Ana Ruiz', color: 'colorful' as const },
+    { name: 'Max Mustermann', color: 'colorful' as const },
+    { name: 'Kim Lee', color: 'colorful' as const },
+    { name: 'Jo Park', color: 'colorful' as const },
+    { name: 'Sam Rivera', color: 'colorful' as const }
+  ];
+
+  const layoutCode = `
+<AvatarGroup items={team} layout="stack" aria-label="Project team" />
+<AvatarGroup items={team} layout="spread" aria-label="Project team" />`;
+
+  const maxCode = `
+<AvatarGroup items={team} max={2} aria-label="Project team" />
+<AvatarGroup items={team} max={4} aria-label="Project team" />`;
+
+  const sizeCode = `
+<AvatarGroup items={team} max={3} size={24} aria-label="Project team" />
+<AvatarGroup items={team} max={3} size={40} aria-label="Project team" />
+<AvatarGroup items={team} max={3} size={56} aria-label="Project team" />`;
+</script>
+
+### {m.avatar_group_layout_title()}
+
+<p><I18nMarkupMessage message={m.avatar_group_layout_description} /></p>
+
+<Showcase columns={2} minHeight="140px" code={layoutCode}>
+  <figure>
+    <AvatarGroup items={team} layout="stack" aria-label="Project team" />
+    <figcaption>stack</figcaption>
+  </figure>
+  <figure>
+    <AvatarGroup items={team} layout="spread" aria-label="Project team" />
+    <figcaption>spread</figcaption>
+  </figure>
+</Showcase>
+
+### {m.avatar_group_max_title()}
+
+<p><I18nMarkupMessage message={m.avatar_group_max_description} /></p>
+
+<Showcase columns={2} minHeight="140px" code={maxCode}>
+  <figure>
+    <AvatarGroup items={team} max={2} aria-label="Project team" />
+    <figcaption>max={2}</figcaption>
+  </figure>
+  <figure>
+    <AvatarGroup items={team} max={4} aria-label="Project team" />
+    <figcaption>max={4}</figcaption>
+  </figure>
+</Showcase>
+
+### {m.global_size()}
+
+<p><I18nMarkupMessage message={m.avatar_group_size_description} /></p>
+
+<Showcase columns={3} minHeight="140px" code={sizeCode}>
+  <figure>
+    <AvatarGroup items={team} max={3} size={24} aria-label="Project team" />
+    <figcaption>24</figcaption>
+  </figure>
+  <figure>
+    <AvatarGroup items={team} max={3} size={40} aria-label="Project team" />
+    <figcaption>40</figcaption>
+  </figure>
+  <figure>
+    <AvatarGroup items={team} max={3} size={56} aria-label="Project team" />
+    <figcaption>56</figcaption>
+  </figure>
+</Showcase>

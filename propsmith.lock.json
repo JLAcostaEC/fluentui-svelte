@@ -336,6 +336,48 @@
       },
       "source": "src/lib/components/auto-suggest-box/types.ts#AutoSuggestOptionProps.value"
     },
+    "generated_fs_avatar_group_props_props_items": {
+      "en": "0c68e74e",
+      "locales": {
+        "es": "0c68e74e"
+      },
+      "source": "src/lib/components/avatar-group/types.ts#AvatarGroupProps.items"
+    },
+    "generated_fs_avatar_group_props_props_layout": {
+      "en": "de0372d6",
+      "locales": {
+        "es": "de0372d6"
+      },
+      "source": "src/lib/components/avatar-group/types.ts#AvatarGroupProps.layout"
+    },
+    "generated_fs_avatar_group_props_props_max": {
+      "en": "bef827e5",
+      "locales": {
+        "es": "bef827e5"
+      },
+      "source": "src/lib/components/avatar-group/types.ts#AvatarGroupProps.max"
+    },
+    "generated_fs_avatar_group_props_props_overflow_label": {
+      "en": "382b1885",
+      "locales": {
+        "es": "382b1885"
+      },
+      "source": "src/lib/components/avatar-group/types.ts#AvatarGroupProps.overflowLabel"
+    },
+    "generated_fs_avatar_group_props_props_ref": {
+      "en": "57933a48",
+      "locales": {
+        "es": "57933a48"
+      },
+      "source": "src/lib/components/avatar-group/types.ts#AvatarGroupProps.ref"
+    },
+    "generated_fs_avatar_group_props_props_size": {
+      "en": "13c17dcc",
+      "locales": {
+        "es": "13c17dcc"
+      },
+      "source": "src/lib/components/avatar-group/types.ts#AvatarGroupProps.size"
+    },
     "generated_fs_avatar_props_props_active": {
       "en": "900a812f",
       "locales": {
@@ -3726,22 +3768,30 @@
     },
     "generated_fs_portal_props_props_children": {
       "en": "a742d115",
-      "locales": {},
+      "locales": {
+        "es": "a742d115"
+      },
       "source": "src/lib/components/portal/types.ts#PortalProps.children"
     },
     "generated_fs_portal_props_props_disabled": {
       "en": "1fdfc493",
-      "locales": {},
+      "locales": {
+        "es": "1fdfc493"
+      },
       "source": "src/lib/components/portal/types.ts#PortalProps.disabled"
     },
     "generated_fs_portal_props_props_mount_node": {
       "en": "bd99c117",
-      "locales": {},
+      "locales": {
+        "es": "bd99c117"
+      },
       "source": "src/lib/components/portal/types.ts#PortalProps.mountNode"
     },
     "generated_fs_portal_props_props_ref": {
       "en": "9beb767d",
-      "locales": {},
+      "locales": {
+        "es": "9beb767d"
+      },
       "source": "src/lib/components/portal/types.ts#PortalProps.ref"
     },
     "generated_fs_progress_bar_props_props_class": {

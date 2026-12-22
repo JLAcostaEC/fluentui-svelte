@@ -361,6 +361,7 @@ Folder, exports, status (only when the API may still change) and summary. Read
 - `app-window`: `AppWindow`. The surface of an app: a Mica window built on the Flyout, with its own border and the shell shadow of an active or an inactive window, sized by a width and a height.
 - `auto-suggest-box`: `AutoSuggestBox`, `AutoSuggestBoxOption`. An input field that shows dynamic suggestions as the user types, improving form and search efficiency.
 - `avatar`: `Avatar`. A graphical representation of a user, team, or entity, showing an image, icon, or initials with optional presence status.
+- `avatar-group`: `AvatarGroup`. A group of avatars that shows a limited number of people and collapses the rest into a +N item.
 - `badge`: `Badge`, `BadgeIcon`. A visual decoration for UI elements that displays notifications, status indicators, or counts with configurable colors, shapes, and styles.
 - `breadcrumb`: `Breadcrumb`, `BreadcrumbItem`, `BreadcrumbButton`, `BreadcrumbDivider`. A navigation landmark that shows where a page sits in the hierarchy above it, in three sizes and with room for an overflow menu.
 - `button`: `Button`, `SplitButton`. A button triggers an action or event when activated, with accent, standard, and subtle appearances.

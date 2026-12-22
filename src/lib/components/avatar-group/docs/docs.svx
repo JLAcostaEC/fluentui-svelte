@@ -1,0 +1,38 @@
+<script lang="ts">
+  import { AvatarGroup } from '#lib/index.js';
+  import StatusBadge from '#site/components/status-badge/status-badge.svelte';
+  import DocsActions from '#site/components/docs/docs-actions.svelte';
+  import Showcase from '#site/components/showcase/showcase.svelte';
+  import { m } from '#i18n/messages.js';
+  import { I18nMarkupMessage } from '@jlacostaec/paraglide-markup-svelte';
+
+  const team = [
+    { name: 'Ana Ruiz', color: 'colorful' as const },
+    { name: 'Max Mustermann', color: 'colorful' as const },
+    { name: 'Kim Lee', color: 'colorful' as const },
+    { name: 'Jo Park', color: 'colorful' as const },
+    { name: 'Sam Rivera', color: 'colorful' as const }
+  ];
+</script>
+
+# AvatarGroup <StatusBadge />
+<p><I18nMarkupMessage message={m.avatar_group_description} /></p>
+
+<DocsActions />
+
+<p><I18nMarkupMessage message={m.avatar_group_overview_description} /></p>
+
+<Showcase columns={1} minHeight="160px" autoCenter>
+  <AvatarGroup items={team} max={3} aria-label="Project team" />
+</Showcase>
+
+## {m.global_usage()}
+```svelte
+<script>
+	import { AvatarGroup } from 'fluentui-svelte';
+
+	const team = [{ name: 'Ana Ruiz' }, { name: 'Max Mustermann' }, { name: 'Kim Lee' }, { name: 'Jo Park' }];
+</script>
+
+<AvatarGroup items={team} max={3} aria-label="Project team" />
+```

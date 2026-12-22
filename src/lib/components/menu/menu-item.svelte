@@ -54,6 +54,7 @@
     ```
 -->
 <Button
+	aria-describedby={secondaryContent ? `${id}-secondary-content` : undefined}
 	{...attributes}
 	{href}
 	{disabled}
@@ -68,7 +69,7 @@
 	class="fs-menu-item {hasIcons || hasCheckmarks ? 'align' : ''} {classes}"
 	bind:ref
 >
-	<span class="label" aria-label={secondaryContent ? `${secondaryContent}, Use ${secondaryContent}` : undefined}>
+	<span class="label">
 		{#if Icon}
 			<RenderSoC SoC={Icon} args={{ class: 'menu-item-icon' }} />
 		{/if}
@@ -82,7 +83,7 @@
 		{/if}
 	</span>
 	{#if secondaryContent}
-		<span class="secondary-content" aria-hidden="true">{secondaryContent}</span>
+		<span id="{id}-secondary-content" class="secondary-content" aria-hidden="true">{secondaryContent}</span>
 	{/if}
 </Button>
 

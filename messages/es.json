@@ -634,6 +634,7 @@
 	"generated_fs_date_picker_props_props_hide_days": "Elimina la columna de días.",
 	"generated_fs_date_picker_props_props_hide_months": "Elimina la columna de meses.",
 	"generated_fs_date_picker_props_props_hide_years": "Elimina la columna de años.",
+	"generated_fs_date_picker_props_props_locale": "La configuración regional usada para dar formato a los nombres de los meses.",
 	"generated_fs_date_picker_props_props_max_year": "El último año que ofrece la columna de años. Salvo que se indique {#code}max{/code}, el input nativo no acepta fechas posteriores.",
 	"generated_fs_date_picker_props_props_min_year": "El primer año que ofrece la columna de años. Salvo que se indique {#code}min{/code}, el input nativo no acepta fechas anteriores.",
 	"generated_fs_date_picker_props_props_open": "Controla el estado de apertura del picker.",

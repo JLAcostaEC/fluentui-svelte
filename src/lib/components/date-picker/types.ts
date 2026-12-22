@@ -77,4 +77,8 @@ export type DatePickerProps = {
 	 * @default { month: 'Month', day: 'Day', year: 'Year' }
 	 */
 	columnLabels?: { month?: string; day?: string; year?: string };
+	/** The locale used to format the month names.
+	 * @default 'en-US'
+	 */
+	locale?: string;
 } & NativeFieldAttributes<HTMLInputAttributes>;

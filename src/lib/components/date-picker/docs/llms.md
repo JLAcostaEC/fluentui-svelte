@@ -62,6 +62,7 @@ HTML attributes, including class, id and ARIA attributes, apply to the control e
 | `wrapperAttributes`                          | `HTMLAttributes`                                  |                                                | The attributes to spread on the wrapper element.                                                                                |
 | `popupLabel`                                 | `string`                                          | `'Choose a date'`                              | The accessible name of the popup, which is announced as a dialog.                                                               |
 | `columnLabels`                               | `{ month?: string; day?: string; year?: string }` | `{ month: 'Month', day: 'Day', year: 'Year' }` | The names of the month, day and year columns: shown on the trigger while there is no date, and given to the lists of the popup. |
+| `locale`                                     | `string`                                          | `'en-US'`                                      | The locale used to format the month names.                                                                                      |
 | `NativeFieldAttributes<HTMLInputAttributes>` |                                                   |                                                |                                                                                                                                 |
 
 <!-- /props:DatePickerProps -->

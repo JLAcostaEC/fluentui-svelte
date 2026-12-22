@@ -37,6 +37,7 @@
 		onblur,
 		popupLabel = 'Choose a date',
 		columnLabels,
+		locale = 'en-US',
 		...attributes
 	}: DatePickerProps = $props();
 
@@ -86,20 +87,8 @@
 
 	type Column = 'month' | 'day' | 'year';
 
-	const MONTH_NAMES = [
-		'January',
-		'February',
-		'March',
-		'April',
-		'May',
-		'June',
-		'July',
-		'August',
-		'September',
-		'October',
-		'November',
-		'December'
-	];
+	const monthFormat = $derived(new Intl.DateTimeFormat(locale, { month: 'long' }));
+	const MONTH_NAMES = $derived(Array.from({ length: 12 }, (_, i) => monthFormat.format(new Date(2000, i, 1))));
 	// Name the columns on the trigger while there is no date, and the listboxes of the popup.
 	const labels: Record<Column, string> = $derived({ month: 'Month', day: 'Day', year: 'Year', ...columnLabels });
 

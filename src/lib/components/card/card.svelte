@@ -145,6 +145,7 @@
 >
 	{#if selectable && _card.showFloatingAction && as !== 'a'}
 		<Checkbox
+			wrapperAttributes={{ class: 'fs-card-floating-action' }}
 			aria-labelledby={`${id}-title`}
 			bind:checked={selected}
 			{disabled}
@@ -232,7 +233,7 @@
 		&.vertical {
 			flex-direction: column;
 		}
-		& :global(.fs-checkbox) {
+		& > :global(.fs-card-floating-action) {
 			position: absolute;
 			top: 0.5rem;
 			right: 0.5rem;

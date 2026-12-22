@@ -323,6 +323,13 @@ describe('floating action', () => {
 		expect(onSelectionChange).toHaveBeenCalledWith('my-card', true);
 	});
 
+	it('positions only the floating checkbox, not a checkbox in the content', async () => {
+		render(CardTestWrapper, { selectable: true, showFloatingAction: true, part: 'checkbox' });
+		const [floating, content] = document.querySelectorAll('.fs-card .fs-checkbox');
+		expect(getComputedStyle(floating).position).toBe('absolute');
+		expect(getComputedStyle(content).position).not.toBe('absolute');
+	});
+
 	it('reflects the selection on the checkbox', async () => {
 		render(CardTestWrapper, { selectable: true, showFloatingAction: true });
 		await page.getByRole('group').click();

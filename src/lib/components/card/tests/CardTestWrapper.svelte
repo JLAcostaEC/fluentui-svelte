@@ -57,7 +57,7 @@
 		<p data-testid="card-content">Card content</p>
 	{/if}
 	{#if part === 'checkbox'}
-		<Checkbox label="Content option" />
+		<Checkbox aria-label="Content option" />
 	{/if}
 	{#if part === 'footer' || part === 'full'}
 		<CardFooter action={withAction ? actionSnippet : undefined} data-testid="card-footer" />

@@ -16,6 +16,7 @@
 | `as`                | `'button'` &#124; `'a'` &#124; `'div'`            | `'button'`  | `<I18nMarkupMessage message={m.generated_fs_button_props_props_as} />`                 |
 | `disabled`          | `boolean`                                         |             | `<I18nMarkupMessage message={m.generated_fs_button_props_props_disabled} />`           |
 | `shape`             | `'circular'` &#124; `'rounded'` &#124; `'square'` | `'rounded'` | `<I18nMarkupMessage message={m.generated_fs_button_props_props_shape} />`              |
+| `size`              | `'small'` &#124; `'medium'` &#124; `'large'`      | `'medium'`  | `<I18nMarkupMessage message={m.generated_fs_button_props_props_size} />`               |
 | `appearance`        | `'accent'` &#124; `'standard'` &#124; `'subtle'`  | `'accent'`  | `<I18nMarkupMessage message={m.generated_fs_button_props_props_appearance} />`         |
 | `disabledFocusable` | `boolean`                                         | `false`     | `<I18nMarkupMessage message={m.generated_fs_button_props_props_disabled_focusable} />` |
 | `isMenuButton`      | `boolean`                                         |             | `<I18nMarkupMessage message={m.generated_fs_button_props_props_is_menu_button} />`     |

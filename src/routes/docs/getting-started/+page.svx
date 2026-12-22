@@ -198,6 +198,22 @@ import '../app.css';
 - {m.gs_provider_bullet_motion()}
 - {m.gs_provider_bullet_keyboard()}
 
+### {m.gs_provider_runtime_title()}
+
+<p class="fs-docs"><I18nMarkupMessage message={m.gs_provider_runtime_description} /></p>
+
+```svelte
+<script>
+  import { Button, getFluentUISvelteContext } from 'fluentui-svelte';
+
+  const { state, methods } = getFluentUISvelteContext();
+</script>
+
+<Button onclick={() => methods.setReducedMotion(!state.reducedMotion)}>
+  Reduce motion: {state.reducedMotion}
+</Button>
+```
+
 ## {m.gs_import_components_title()}
 
 {m.gs_import_components_description()}

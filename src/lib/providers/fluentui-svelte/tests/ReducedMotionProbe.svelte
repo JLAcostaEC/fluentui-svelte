@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { getGlobalFSContext, getReducedMotion } from '../fluentui-svelte.js';
+	import { getFluentUISvelteContext } from '#lib/index.js';
+	import { getReducedMotion } from '../fluentui-svelte.js';
 
-	const context = getGlobalFSContext();
+	const context = getFluentUISvelteContext();
 
 	// What every animating component does: read the global context at init, then hand the value to
 	// whatever cannot read it — a transition function or a plain class.

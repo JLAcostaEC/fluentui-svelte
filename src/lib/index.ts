@@ -390,4 +390,6 @@ export { default as TreeViewItemContent } from './components/tree-view/tree-view
 
 // Start FluentUISvelte Component
 export { default as FluentUISvelte } from './providers/fluentui-svelte/fluentui-svelte.svelte';
+export { getGlobalFSContext as getFluentUISvelteContext } from './providers/fluentui-svelte/fluentui-svelte.ts';
+export type { FSProviderContext as FluentUISvelteContext } from './providers/fluentui-svelte/fluentui-svelte.ts';
 // End FluentUISvelte Component

@@ -2,6 +2,7 @@
 	import { on } from 'svelte/events';
 	import { useDebounce } from 'runed';
 	import { onMount, tick } from 'svelte';
+	import { ignoreCancelled } from '#internal';
 	import { COMPONENT_NAME, getMenuContext } from './menu.svelte.ts';
 	import ChevronRightFilled from 'fluentui-icons-svelte/ChevronRightFilled.svelte';
 	import type { MenuTriggerProps } from './types.ts';
@@ -85,8 +86,8 @@
 			(parentHasIcons || parentHasCheckmarks) && isSubMenu ? 'align' : ''
 		} trigger-id-${FALLBACK_ID}`,
 		style: `--padding-left: ${paddingLeft}rem;`,
-		onmouseover: openOnHover && !disabled ? (e: MouseEvent) => debounced(e) : undefined,
-		onmouseleave: openOnHover && !disabled ? (e: MouseEvent) => debounced(e) : undefined,
+		onmouseover: openOnHover && !disabled ? (e: MouseEvent) => debounced(e).catch(ignoreCancelled) : undefined,
+		onmouseleave: openOnHover && !disabled ? (e: MouseEvent) => debounced(e).catch(ignoreCancelled) : undefined,
 		'aria-haspopup': 'menu',
 		'aria-expanded': _state.open ? 'true' : 'false',
 		role: isSubMenu ? 'menuitem' : undefined,

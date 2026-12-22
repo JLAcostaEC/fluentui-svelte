@@ -22,7 +22,7 @@
 
 <p><I18nMarkupMessage message={m.avatar_group_overview_description} /></p>
 
-<Showcase columns={1} minHeight="160px" autoCenter>
+<Showcase columns={1} minHeight="160px" autoCenter disablePanZoom showOverflow>
   <AvatarGroup items={team} max={3} aria-label="Project team" />
 </Showcase>
 

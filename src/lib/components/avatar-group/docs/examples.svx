@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { AvatarGroup } from '#lib/index.js';
+  import { Avatar, AvatarGroup, Tooltip } from '#lib/index.js';
   import Showcase from '#site/components/showcase/showcase.svelte';
   import { m } from '#i18n/messages.js';
   import { I18nMarkupMessage } from '@jlacostaec/paraglide-markup-svelte';
@@ -9,51 +9,116 @@
     { name: 'Max Mustermann', color: 'colorful' as const },
     { name: 'Kim Lee', color: 'colorful' as const },
     { name: 'Jo Park', color: 'colorful' as const },
-    { name: 'Sam Rivera', color: 'colorful' as const }
+    { name: 'Sam Rivera', color: 'colorful' as const },
+    { name: 'Lu Chen', color: 'colorful' as const }
   ];
 
-  const layoutCode = `
-<AvatarGroup items={team} layout="stack" aria-label="Project team" />
-<AvatarGroup items={team} layout="spread" aria-label="Project team" />`;
+  const roles: Record<string, string> = {
+    'Ana Ruiz': 'Product designer',
+    'Max Mustermann': 'Engineer',
+    'Kim Lee': 'Engineer',
+    'Jo Park': 'Product manager'
+  };
+  const roleOf = (name?: string) => roles[name ?? ''] ?? 'Team member';
 
-  const maxCode = `
+  const layoutCode = `
+<AvatarGroup items={team} max={4} layout="stack" aria-label="Project team" />
+<AvatarGroup items={team} max={4} layout="spread" aria-label="Project team" />
+<AvatarGroup items={team} size={48} layout="pie" aria-label="Project team" />`;
+
+  const overflowCode = `
+<AvatarGroup items={team} max={4} aria-label="Project team" />
 <AvatarGroup items={team} max={2} aria-label="Project team" />
-<AvatarGroup items={team} max={4} aria-label="Project team" />`;
+<AvatarGroup
+  items={team}
+  max={2}
+  overflowLabel={(names) => \`\${names.length} personas más\`}
+  overflowTooltip={() => 'Ver más personas'}
+  aria-label="Equipo del proyecto"
+/>`;
 
   const sizeCode = `
 <AvatarGroup items={team} max={3} size={24} aria-label="Project team" />
 <AvatarGroup items={team} max={3} size={40} aria-label="Project team" />
 <AvatarGroup items={team} max={3} size={56} aria-label="Project team" />`;
+
+  const tooltipCode = `<script>
+  import { Avatar, AvatarGroup, Tooltip } from 'fluentui-svelte';
+<\/script>
+
+<AvatarGroup items={team} max={4} aria-label="Project team">
+  {#snippet avatar({ props })}
+    <Tooltip withArrow content="{props.name}, {roleOf(props.name)}">
+      {#snippet children(tooltipProps, attach)}
+        <button class="avatar-button" {...tooltipProps} {@attach attach}>
+          <Avatar {...props} />
+        </button>
+      {/snippet}
+    </Tooltip>
+  {/snippet}
+</AvatarGroup>`;
 </script>
 
 ### {m.avatar_group_layout_title()}
 
 <p><I18nMarkupMessage message={m.avatar_group_layout_description} /></p>
 
-<Showcase columns={2} minHeight="140px" code={layoutCode}>
+<Showcase columns={3} minHeight="160px" code={layoutCode} disablePanZoom showOverflow>
   <figure>
-    <AvatarGroup items={team} layout="stack" aria-label="Project team" />
+    <AvatarGroup items={team} max={4} layout="stack" aria-label="Project team" />
     <figcaption>stack</figcaption>
   </figure>
   <figure>
-    <AvatarGroup items={team} layout="spread" aria-label="Project team" />
+    <AvatarGroup items={team} max={4} layout="spread" aria-label="Project team" />
     <figcaption>spread</figcaption>
+  </figure>
+  <figure>
+    <AvatarGroup items={team} size={48} layout="pie" aria-label="Project team" />
+    <figcaption>pie</figcaption>
   </figure>
 </Showcase>
 
-### {m.avatar_group_max_title()}
+### {m.avatar_group_overflow_title()}
 
-<p><I18nMarkupMessage message={m.avatar_group_max_description} /></p>
+<p><I18nMarkupMessage message={m.avatar_group_overflow_description} /></p>
 
-<Showcase columns={2} minHeight="140px" code={maxCode}>
+<Showcase columns={3} minHeight="160px" code={overflowCode} disablePanZoom showOverflow>
+  <figure>
+    <AvatarGroup items={team} max={4} aria-label="Project team" />
+    <figcaption>max={4}</figcaption>
+  </figure>
   <figure>
     <AvatarGroup items={team} max={2} aria-label="Project team" />
     <figcaption>max={2}</figcaption>
   </figure>
   <figure>
-    <AvatarGroup items={team} max={4} aria-label="Project team" />
-    <figcaption>max={4}</figcaption>
+    <AvatarGroup
+      items={team}
+      max={2}
+      overflowLabel={(names) => `${names.length} personas más`}
+      overflowTooltip={() => 'Ver más personas'}
+      aria-label="Equipo del proyecto"
+    />
+    <figcaption>overflowLabel, overflowTooltip</figcaption>
   </figure>
+</Showcase>
+
+### {m.avatar_group_tooltip_title()}
+
+<p><I18nMarkupMessage message={m.avatar_group_tooltip_description} /></p>
+
+<Showcase columns={1} minHeight="160px" code={tooltipCode} disablePanZoom showOverflow>
+  <AvatarGroup items={team} max={4} aria-label="Project team">
+    {#snippet avatar({ props })}
+      <Tooltip withArrow content="{props.name}, {roleOf(props.name)}">
+        {#snippet children(tooltipProps, attach)}
+          <button class="avatar-button" {...tooltipProps} {@attach attach}>
+            <Avatar {...props} />
+          </button>
+        {/snippet}
+      </Tooltip>
+    {/snippet}
+  </AvatarGroup>
 </Showcase>
 
 ### {m.global_size()}
@@ -74,3 +139,14 @@
     <figcaption>56</figcaption>
   </figure>
 </Showcase>
+
+<style>
+  .avatar-button {
+    display: inline-flex;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+  }
+</style>

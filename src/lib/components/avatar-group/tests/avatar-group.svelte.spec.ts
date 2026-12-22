@@ -1,39 +1,97 @@
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { AvatarGroup } from '#lib/index.js';
+import AvatarGroupTestWrapper from './AvatarGroupTestWrapper.svelte';
 
 const items = [{ name: 'Ana Ruiz' }, { name: 'Max Mustermann' }, { name: 'Kim Lee' }, { name: 'Jo Park' }];
+const six = [...items, { name: 'Sam Rivera' }, { name: 'Lu Chen' }];
+const overflow = () => page.getByRole('button');
+const tooltip = () => document.querySelector('.fs-tooltip:not(.tooltip-hidden)');
 
-describe('AvatarGroup', () => {
-	it('renders a group with every avatar when there is no max', async () => {
+describe('overflow', () => {
+	it('shows every avatar and no +N button when there is no max', async () => {
 		render(AvatarGroup, { items, 'aria-label': 'Team' });
 		await expect.element(page.getByRole('group', { name: 'Team' })).toBeInTheDocument();
 		expect(page.getByRole('img').elements()).toHaveLength(4);
-		await expect.element(page.getByText(/^\+/)).not.toBeInTheDocument();
+		await expect.element(overflow()).not.toBeInTheDocument();
 	});
 
-	it('collapses the avatars past max into a +N item named after them', async () => {
+	it('collapses the avatars past max into a +N button', async () => {
 		render(AvatarGroup, { items, max: 2 });
-		await expect.element(page.getByRole('img', { name: 'Ana Ruiz' })).toBeInTheDocument();
 		await expect.element(page.getByRole('img', { name: 'Kim Lee' })).not.toBeInTheDocument();
-		const overflow = page.getByRole('img', { name: '2 more: Kim Lee, Jo Park' });
-		await expect.element(overflow).toHaveTextContent('+2');
+		await expect.element(overflow()).toHaveAccessibleName('2 more people');
+		await expect.element(overflow()).toHaveTextContent('+2');
 	});
 
-	it('names the overflow item with overflowLabel', async () => {
-		render(AvatarGroup, { items, max: 3, overflowLabel: (names) => `${names.length} más` });
-		await expect.element(page.getByRole('img', { name: '1 más' })).toBeInTheDocument();
+	it('lists up to three hidden names on hover, and a generic text past that', async () => {
+		render(AvatarGroup, { items, max: 2 });
+		await userEvent.hover(overflow().element());
+		await expect.poll(() => tooltip()?.textContent?.trim()).toBe('Kim Lee, Jo Park');
 	});
 
-	it('overlaps the avatars in the stack layout and separates them in spread', async () => {
-		render(AvatarGroup, { items: items.slice(0, 2), size: 32, layout: 'stack', class: 'stack-group' });
-		render(AvatarGroup, { items: items.slice(0, 2), size: 32, layout: 'spread', class: 'spread-group' });
-		const step = (group: string) => {
-			const [a, b] = document.querySelectorAll(`.${group} .item`);
-			return b.getBoundingClientRect().left - a.getBoundingClientRect().left;
-		};
-		expect(step('stack-group')).toBeLessThan(32);
-		expect(step('spread-group')).toBeGreaterThan(32);
+	it('says View more people on hover with more than three hidden', async () => {
+		render(AvatarGroup, { items: six, max: 2 });
+		await userEvent.hover(overflow().element());
+		await expect.poll(() => tooltip()?.textContent?.trim()).toBe('View more people');
 	});
+
+	it('takes the label and the tooltip of the button from the props', async () => {
+		render(AvatarGroup, {
+			items,
+			max: 3,
+			overflowLabel: (names) => `${names.length} más`,
+			overflowTooltip: () => 'Ver más personas'
+		});
+		await expect.element(overflow()).toHaveAccessibleName('1 más');
+		await userEvent.hover(overflow().element());
+		await expect.poll(() => tooltip()?.textContent?.trim()).toBe('Ver más personas');
+	});
+
+	it('opens the list of hidden people on click and closes it on an outside click', async () => {
+		render(AvatarGroup, { items: six, max: 2 });
+		await overflow().click();
+		await expect.element(overflow()).toHaveAttribute('aria-expanded', 'true');
+		await expect.poll(() => tooltip()?.querySelectorAll('li').length).toBe(4);
+		expect(tooltip()?.textContent).toContain('Lu Chen');
+
+		document.body.click();
+		await expect.element(overflow()).toHaveAttribute('aria-expanded', 'false');
+		await expect.poll(() => tooltip()).toBeNull();
+	});
+});
+
+describe('layout', () => {
+	const left = (el: Element) => el.getBoundingClientRect().left;
+
+	it('stacks the avatars, cuts every one but the last, and puts the +N button on top', async () => {
+		render(AvatarGroup, { items, max: 3, size: 32 });
+		const [a, b, , button] = document.querySelectorAll('.fs-avatar-group .item');
+		expect(left(b) - left(a)).toBeLessThan(32);
+		expect(getComputedStyle(a.querySelector('.fs-avatar')!).maskImage).toContain('radial-gradient');
+		expect(getComputedStyle(button).maskImage).toBe('none');
+		expect(document.elementFromPoint(left(button) + 2, button.getBoundingClientRect().top + 16)).toBe(button);
+	});
+
+	it('separates the avatars in the spread layout', async () => {
+		render(AvatarGroup, { items: items.slice(0, 2), size: 32, layout: 'spread' });
+		const [a, b] = document.querySelectorAll('.fs-avatar-group .item');
+		expect(left(b) - left(a)).toBeGreaterThan(32);
+		expect(getComputedStyle(a.querySelector('.fs-avatar')!).maskImage).toBe('none');
+	});
+
+	it('shares one circle between three avatars at most in the pie layout', async () => {
+		render(AvatarGroup, { items, size: 64, layout: 'pie' });
+		expect(document.querySelectorAll('.pie .slice')).toHaveLength(3);
+		const [half, quarter] = document.querySelectorAll('.pie .slice');
+		expect(half.getBoundingClientRect().height).toBeCloseTo(64, 0);
+		expect(quarter.getBoundingClientRect().height).toBeLessThan(32);
+		await expect.element(overflow()).toHaveTextContent('+1');
+	});
+});
+
+it('renders each avatar through the avatar snippet', async () => {
+	render(AvatarGroupTestWrapper);
+	await expect.element(page.getByTestId('custom-1')).toBeInTheDocument();
+	await expect.element(page.getByRole('img', { name: 'Max Mustermann' })).toBeInTheDocument();
 });

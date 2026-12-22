@@ -336,6 +336,13 @@
       },
       "source": "src/lib/components/auto-suggest-box/types.ts#AutoSuggestOptionProps.value"
     },
+    "generated_fs_avatar_group_props_props_avatar": {
+      "en": "a8dc02dc",
+      "locales": {
+        "es": "a8dc02dc"
+      },
+      "source": "src/lib/components/avatar-group/types.ts#AvatarGroupProps.avatar"
+    },
     "generated_fs_avatar_group_props_props_items": {
       "en": "0c68e74e",
       "locales": {
@@ -344,25 +351,32 @@
       "source": "src/lib/components/avatar-group/types.ts#AvatarGroupProps.items"
     },
     "generated_fs_avatar_group_props_props_layout": {
-      "en": "de0372d6",
+      "en": "17eb8b2f",
       "locales": {
-        "es": "de0372d6"
+        "es": "17eb8b2f"
       },
       "source": "src/lib/components/avatar-group/types.ts#AvatarGroupProps.layout"
     },
     "generated_fs_avatar_group_props_props_max": {
-      "en": "bef827e5",
+      "en": "01e1d393",
       "locales": {
-        "es": "bef827e5"
+        "es": "01e1d393"
       },
       "source": "src/lib/components/avatar-group/types.ts#AvatarGroupProps.max"
     },
     "generated_fs_avatar_group_props_props_overflow_label": {
-      "en": "382b1885",
+      "en": "64724054",
       "locales": {
-        "es": "382b1885"
+        "es": "64724054"
       },
       "source": "src/lib/components/avatar-group/types.ts#AvatarGroupProps.overflowLabel"
+    },
+    "generated_fs_avatar_group_props_props_overflow_tooltip": {
+      "en": "d3d50b6c",
+      "locales": {
+        "es": "d3d50b6c"
+      },
+      "source": "src/lib/components/avatar-group/types.ts#AvatarGroupProps.overflowTooltip"
     },
     "generated_fs_avatar_group_props_props_ref": {
       "en": "57933a48",
@@ -372,9 +386,9 @@
       "source": "src/lib/components/avatar-group/types.ts#AvatarGroupProps.ref"
     },
     "generated_fs_avatar_group_props_props_size": {
-      "en": "13c17dcc",
+      "en": "92c24e98",
       "locales": {
-        "es": "13c17dcc"
+        "es": "92c24e98"
       },
       "source": "src/lib/components/avatar-group/types.ts#AvatarGroupProps.size"
     },

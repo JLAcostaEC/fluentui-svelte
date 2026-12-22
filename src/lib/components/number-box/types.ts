@@ -14,4 +14,16 @@ export type NumberBoxProps = {
 	 * @default 'inline'
 	 */
 	variant?: 'inline' | 'compact';
+	/** The accessible name of the increment button.
+	 * @default 'Increase Number'
+	 */
+	increaseLabel?: string;
+	/** The accessible name of the decrement button.
+	 * @default 'Decrease Number'
+	 */
+	decreaseLabel?: string;
+	/** The accessible name of the button that opens the flyout of the `compact` variant.
+	 * @default 'Open'
+	 */
+	openLabel?: string;
 } & Omit<TextBoxProps, 'type'>;

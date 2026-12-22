@@ -163,3 +163,16 @@ describe('typing', () => {
 		await expect.element(value()).toHaveTextContent('12');
 	});
 });
+
+describe('button labels', () => {
+	it('names the steppers with the given labels', async () => {
+		render(NumberBox, { increaseLabel: 'Aumentar', decreaseLabel: 'Disminuir' });
+		await expect.element(page.getByRole('button', { name: 'Aumentar' })).toBeInTheDocument();
+		await expect.element(page.getByRole('button', { name: 'Disminuir' })).toBeInTheDocument();
+	});
+
+	it('names the toggle of the compact variant with openLabel', async () => {
+		render(NumberBox, { variant: 'compact', openLabel: 'Abrir' });
+		await expect.element(page.getByRole('button', { name: 'Abrir' })).toBeInTheDocument();
+	});
+});

@@ -13,10 +13,13 @@
 <!-- DO NOT EDIT THIS SECTION (propsmith generated) -->
 <!-- props:NumberBoxProps -->
 
-| Name                          | Type                          | Default    | Description                                                                     |
-| ----------------------------- | ----------------------------- | ---------- | ------------------------------------------------------------------------------- |
-| `value` _bindable_            | `number` &#124; `null`        |            | `<I18nMarkupMessage message={m.generated_fs_number_box_props_props_value} />`   |
-| `variant`                     | `'inline'` &#124; `'compact'` | `'inline'` | `<I18nMarkupMessage message={m.generated_fs_number_box_props_props_variant} />` |
-| `TextBoxProps` without `type` |                               |            |                                                                                 |
+| Name                          | Type                          | Default             | Description                                                                            |
+| ----------------------------- | ----------------------------- | ------------------- | -------------------------------------------------------------------------------------- |
+| `value` _bindable_            | `number` &#124; `null`        |                     | `<I18nMarkupMessage message={m.generated_fs_number_box_props_props_value} />`          |
+| `variant`                     | `'inline'` &#124; `'compact'` | `'inline'`          | `<I18nMarkupMessage message={m.generated_fs_number_box_props_props_variant} />`        |
+| `increaseLabel`               | `string`                      | `'Increase Number'` | `<I18nMarkupMessage message={m.generated_fs_number_box_props_props_increase_label} />` |
+| `decreaseLabel`               | `string`                      | `'Decrease Number'` | `<I18nMarkupMessage message={m.generated_fs_number_box_props_props_decrease_label} />` |
+| `openLabel`                   | `string`                      | `'Open'`            | `<I18nMarkupMessage message={m.generated_fs_number_box_props_props_open_label} />`     |
+| `TextBoxProps` without `type` |                               |                     |                                                                                        |
 
 <!-- /props:NumberBoxProps -->

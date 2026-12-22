@@ -36,10 +36,13 @@ HTML attributes, including class, id and ARIA attributes, apply to the control e
 <!-- DO NOT EDIT THIS SECTION (propsmith generated) -->
 <!-- props:NumberBoxProps -->
 
-| Name                          | Type                          | Default    | Description                                           |
-| ----------------------------- | ----------------------------- | ---------- | ----------------------------------------------------- |
-| `value` _bindable_            | `number` &#124; `null`        |            | The current value of the input.                       |
-| `variant`                     | `'inline'` &#124; `'compact'` | `'inline'` | How the increment and decrement buttons are laid out. |
-| `TextBoxProps` without `type` |                               |            |                                                       |
+| Name                          | Type                          | Default             | Description                                                                       |
+| ----------------------------- | ----------------------------- | ------------------- | --------------------------------------------------------------------------------- |
+| `value` _bindable_            | `number` &#124; `null`        |                     | The current value of the input.                                                   |
+| `variant`                     | `'inline'` &#124; `'compact'` | `'inline'`          | How the increment and decrement buttons are laid out.                             |
+| `increaseLabel`               | `string`                      | `'Increase Number'` | The accessible name of the increment button.                                      |
+| `decreaseLabel`               | `string`                      | `'Decrease Number'` | The accessible name of the decrement button.                                      |
+| `openLabel`                   | `string`                      | `'Open'`            | The accessible name of the button that opens the flyout of the `compact` variant. |
+| `TextBoxProps` without `type` |                               |                     |                                                                                   |
 
 <!-- /props:NumberBoxProps -->

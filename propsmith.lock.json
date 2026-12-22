@@ -3472,6 +3472,27 @@
       },
       "source": "src/lib/components/menu/types.ts#MenuTriggerProps.shape"
     },
+    "generated_fs_number_box_props_props_decrease_label": {
+      "en": "82c90df8",
+      "locales": {
+        "es": "82c90df8"
+      },
+      "source": "src/lib/components/number-box/types.ts#NumberBoxProps.decreaseLabel"
+    },
+    "generated_fs_number_box_props_props_increase_label": {
+      "en": "eb5f01fe",
+      "locales": {
+        "es": "eb5f01fe"
+      },
+      "source": "src/lib/components/number-box/types.ts#NumberBoxProps.increaseLabel"
+    },
+    "generated_fs_number_box_props_props_open_label": {
+      "en": "5c5740c4",
+      "locales": {
+        "es": "5c5740c4"
+      },
+      "source": "src/lib/components/number-box/types.ts#NumberBoxProps.openLabel"
+    },
     "generated_fs_number_box_props_props_value": {
       "en": "e9500574",
       "locales": {
@@ -3726,22 +3747,30 @@
     },
     "generated_fs_portal_props_props_children": {
       "en": "a742d115",
-      "locales": {},
+      "locales": {
+        "es": "a742d115"
+      },
       "source": "src/lib/components/portal/types.ts#PortalProps.children"
     },
     "generated_fs_portal_props_props_disabled": {
       "en": "1fdfc493",
-      "locales": {},
+      "locales": {
+        "es": "1fdfc493"
+      },
       "source": "src/lib/components/portal/types.ts#PortalProps.disabled"
     },
     "generated_fs_portal_props_props_mount_node": {
       "en": "bd99c117",
-      "locales": {},
+      "locales": {
+        "es": "bd99c117"
+      },
       "source": "src/lib/components/portal/types.ts#PortalProps.mountNode"
     },
     "generated_fs_portal_props_props_ref": {
       "en": "9beb767d",
-      "locales": {},
+      "locales": {
+        "es": "9beb767d"
+      },
       "source": "src/lib/components/portal/types.ts#PortalProps.ref"
     },
     "generated_fs_progress_bar_props_props_class": {

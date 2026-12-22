@@ -57,6 +57,7 @@ keys do not move focus inside lists, menus, trees and tables.
   the library. The provider does not render `<ModeWatcher />` for you.
 - `FluentUISvelte` takes only `children` (and an optional `tabspotInstance`). It has no theme or reduced-motion
   props; reduced motion follows the operating system.
+- `theme.css` also provides `.fs-visually-hidden`: it hides content on screen and keeps it for screen readers.
 - Everything is exported from the package root: `import { Button, Dialog } from 'fluentui-svelte'`.
 
 ## Rules every component follows

@@ -1485,6 +1485,8 @@
 	"gs_required_css_description_after_code": "archivo:",
 	"gs_required_css_description_before_code": "Necesitas importar los archivos CSS en tu proyecto. Puedes hacerlo agregando la siguiente línea a tu archivo principal",
 	"gs_required_css_title": "Archivos CSS requeridos",
+	"gs_visually_hidden_description": "La clase {#code}fs-visually-hidden{/code} de {#code}theme.css{/code} oculta contenido en pantalla mientras los lectores de pantalla lo siguen leyendo. Úsala para una etiqueta que solo necesitan las tecnologías de asistencia.",
+	"gs_visually_hidden_title": "Contenido oculto visualmente",
 	"gs_yarn_label": "Yarn:",
 	"header_change_language": "Cambiar Idioma",
 	"header_dark_mode": "Modo Oscuro",

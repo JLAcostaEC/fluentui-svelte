@@ -253,6 +253,17 @@ pnpm add mode-watcher
 </FluentUISvelte>
 ```
 
+## {m.gs_visually_hidden_title()}
+
+<p class="fs-docs"><I18nMarkupMessage message={m.gs_visually_hidden_description} /></p>
+
+```svelte
+<Button appearance="subtle">
+  <DismissRegular aria-hidden="true" />
+  <span class="fs-visually-hidden">Close</span>
+</Button>
+```
+
 ## {m.site_gs_accent()}
 
 <p class="fs-docs"><I18nMarkupMessage message={m.site_gs_accent_text} /></p>

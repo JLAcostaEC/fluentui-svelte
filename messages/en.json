@@ -1485,6 +1485,8 @@
 	"gs_required_css_description_after_code": "file:",
 	"gs_required_css_description_before_code": "You need to import the CSS files in your project. You can do this by adding the following line to your main",
 	"gs_required_css_title": "Required CSS files",
+	"gs_visually_hidden_description": "The {#code}fs-visually-hidden{/code} class from {#code}theme.css{/code} hides content on screen while screen readers still read it. Use it for a label that only assistive technologies need.",
+	"gs_visually_hidden_title": "Visually hidden content",
 	"gs_yarn_label": "Yarn:",
 	"header_change_language": "Change Language",
 	"header_dark_mode": "Dark Mode",

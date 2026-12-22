@@ -26,11 +26,26 @@ An AvatarGroup shows a group of people as avatars. It shows up to `max` avatars 
 
 ### Layout
 
-`stack` overlaps the avatars and cuts each one around the next. `spread` separates them with a gap. `pie` splits one circle between up to three avatars; the rest go to the `+N` button.
+`stack` overlaps the avatars and cuts each one around the next. `spread` separates them with a gap. `pie` splits one circle between up to three avatars. `stack-pie` stacks the first `max` avatars and puts the next three in a pie at the end of the stack. The rest go to the `+N` button.
 
 ```svelte
+<script>
+	import { AvatarGroup } from 'fluentui-svelte';
+
+	const team = [
+		{ name: 'Ana Ruiz' },
+		{ name: 'Max Mustermann' },
+		{ name: 'Kim Lee' },
+		{ name: 'Jo Park' },
+		{ name: 'Sam Rivera' },
+		{ name: 'Lu Chen' },
+		{ name: 'Tomás Ortiz' }
+	];
+</script>
+
 <AvatarGroup items={team} max={4} layout="spread" aria-label="Project team" />
 <AvatarGroup items={team} size={48} layout="pie" aria-label="Project team" />
+<AvatarGroup items={team} max={3} layout="stack-pie" aria-label="Project team" />
 ```
 
 ### Avatar details
@@ -38,6 +53,20 @@ An AvatarGroup shows a group of people as avatars. It shows up to `max` avatars 
 The `avatar` snippet renders each visible avatar. Spread `props` on the `Avatar` and wrap it, for example in a button with a `Tooltip`.
 
 ```svelte
+<script>
+	import { Avatar, AvatarGroup, Tooltip } from 'fluentui-svelte';
+
+	const team = [
+		{ name: 'Ana Ruiz' },
+		{ name: 'Max Mustermann' },
+		{ name: 'Kim Lee' },
+		{ name: 'Jo Park' },
+		{ name: 'Sam Rivera' },
+		{ name: 'Lu Chen' },
+		{ name: 'Tomás Ortiz' }
+	];
+</script>
+
 <AvatarGroup items={team} max={4} aria-label="Project team">
 	{#snippet avatar({ props })}
 		<Tooltip withArrow content={props.name}>
@@ -49,6 +78,17 @@ The `avatar` snippet renders each visible avatar. Spread `props` on the `Avatar`
 		</Tooltip>
 	{/snippet}
 </AvatarGroup>
+
+<style>
+	.avatar-button {
+		display: inline-flex;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: none;
+		cursor: pointer;
+	}
+</style>
 ```
 
 ## Component Props
@@ -56,16 +96,16 @@ The `avatar` snippet renders each visible avatar. Spread `props` on the `Avatar`
 <!-- DO NOT EDIT THIS SECTION (propsmith generated) -->
 <!-- props:AvatarGroupProps -->
 
-| Name              | Type                                       | Default                                                                | Description                                                                                               |
-| ----------------- | ------------------------------------------ | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `items`           | `AvatarProps[]`                            |                                                                        | The avatars of the group, in display order. Give each one a `name`.                                       |
-| `max`             | `number`                                   | `items.length`                                                         | The most avatars shown. The rest collapse into one `+N` item. The `pie` layout shows 3 at most.           |
-| `size`            | `number`                                   | `32`                                                                   | Size of the avatars in pixels. In the `pie` layout, the size of the whole pie.                            |
-| `layout`          | `'stack'` &#124; `'spread'` &#124; `'pie'` | `'stack'`                                                              | How the avatars are laid out.                                                                             |
-| `overflowLabel`   | `(names: string[]) => string`              | `` (names) => `${names.length} more people` ``                         | The accessible name of the `+N` button. It receives the names of the hidden avatars.                      |
-| `overflowTooltip` | `(names: string[]) => string`              | `(names) => names.length <= 3 ? names.join(', ') : 'View more people'` | The text of the tooltip shown when hovering the `+N` button. It receives the names of the hidden avatars. |
-| `avatar`          | `Snippet`                                  |                                                                        | Renders each visible avatar, to wrap it in a `Tooltip` for example. Spread `props` on the `Avatar`.       |
-| `ref` _bindable_  | `HTMLDivElement` &#124; `null`             |                                                                        | The DOM reference of the group element.                                                                   |
-| HTML Attributes   |                                            |                                                                        |                                                                                                           |
+| Name              | Type                                                            | Default                                                                | Description                                                                                               |
+| ----------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `items`           | `AvatarProps[]`                                                 |                                                                        | The avatars of the group, in display order. Give each one a `name`.                                       |
+| `max`             | `number`                                                        | `items.length`                                                         | The most avatars shown. The rest collapse into one `+N` item. The `pie` layout shows 3 at most.           |
+| `size`            | `number`                                                        | `32`                                                                   | Size of the avatars in pixels. In the `pie` layout, the size of the whole pie.                            |
+| `layout`          | `'stack'` &#124; `'spread'` &#124; `'pie'` &#124; `'stack-pie'` | `'stack'`                                                              | How the avatars are laid out.                                                                             |
+| `overflowLabel`   | `(names: string[]) => string`                                   | `` (names) => `${names.length} more people` ``                         | The accessible name of the `+N` button. It receives the names of the hidden avatars.                      |
+| `overflowTooltip` | `(names: string[]) => string`                                   | `(names) => names.length <= 3 ? names.join(', ') : 'View more people'` | The text of the tooltip shown when hovering the `+N` button. It receives the names of the hidden avatars. |
+| `avatar`          | `Snippet`                                                       |                                                                        | Renders each visible avatar, to wrap it in a `Tooltip` for example. Spread `props` on the `Avatar`.       |
+| `ref` _bindable_  | `HTMLDivElement` &#124; `null`                                  |                                                                        | The DOM reference of the group element.                                                                   |
+| HTML Attributes   |                                                                 |                                                                        |                                                                                                           |
 
 <!-- /props:AvatarGroupProps -->

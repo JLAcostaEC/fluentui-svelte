@@ -80,6 +80,17 @@ describe('layout', () => {
 		expect(getComputedStyle(a.querySelector('.fs-avatar')!).maskImage).toBe('none');
 	});
 
+	it('stacks max avatars, then a pie of the next three, then the +N button', async () => {
+		render(AvatarGroup, { items: [...six, { name: 'Tom Ortiz' }], max: 2, size: 32, layout: 'stack-pie' });
+		const parts = document.querySelectorAll('.fs-avatar-group > .item');
+		expect(parts).toHaveLength(4);
+		expect(parts[2].querySelectorAll('.slice')).toHaveLength(3);
+		expect(getComputedStyle(parts[1].querySelector('.fs-avatar')!).maskImage).toContain('radial-gradient');
+		expect(getComputedStyle(parts[2].querySelector('.pie')!).maskImage).toContain('radial-gradient');
+		expect(left(parts[2]) - left(parts[1])).toBeLessThan(32);
+		await expect.element(overflow()).toHaveTextContent('+2');
+	});
+
 	it('shares one circle between three avatars at most in the pie layout', async () => {
 		render(AvatarGroup, { items, size: 64, layout: 'pie' });
 		expect(document.querySelectorAll('.pie .slice')).toHaveLength(3);

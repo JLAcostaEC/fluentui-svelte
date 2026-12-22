@@ -10,7 +10,9 @@
     { name: 'Kim Lee', color: 'colorful' as const },
     { name: 'Jo Park', color: 'colorful' as const },
     { name: 'Sam Rivera', color: 'colorful' as const },
-    { name: 'Lu Chen', color: 'colorful' as const }
+    { name: 'Lu Chen', color: 'colorful' as const },
+    { name: 'Tomás Ortiz', color: 'colorful' as const },
+    { name: 'Eva Novak', color: 'colorful' as const }
   ];
 
   const roles: Record<string, string> = {
@@ -21,13 +23,31 @@
   };
   const roleOf = (name?: string) => roles[name ?? ''] ?? 'Team member';
 
-  const layoutCode = `
+  /** Every code sample starts with the same imports and data, so it runs as pasted. */
+  const setup = (imports: string, extra = '') => `<script>
+  import { ${imports} } from 'fluentui-svelte';
+
+  const team = [
+    { name: 'Ana Ruiz', color: 'colorful' },
+    { name: 'Max Mustermann', color: 'colorful' },
+    { name: 'Kim Lee', color: 'colorful' },
+    { name: 'Jo Park', color: 'colorful' },
+    { name: 'Sam Rivera', color: 'colorful' },
+    { name: 'Lu Chen', color: 'colorful' },
+    { name: 'Tomás Ortiz', color: 'colorful' },
+    { name: 'Eva Novak', color: 'colorful' }
+  ];${extra}
+<\/script>
+`;
+
+  const layoutCode = `${setup('AvatarGroup')}
 <AvatarGroup items={team} max={4} layout="stack" aria-label="Project team" />
 <AvatarGroup items={team} max={4} layout="spread" aria-label="Project team" />
-<AvatarGroup items={team} size={48} layout="pie" aria-label="Project team" />`;
+<AvatarGroup items={team} size={48} layout="pie" aria-label="Project team" />
+<AvatarGroup items={team} max={3} layout="stack-pie" aria-label="Project team" />`;
 
-  const overflowCode = `
-<AvatarGroup items={team} max={4} aria-label="Project team" />
+  const overflowCode = `${setup('AvatarGroup')}
+<AvatarGroup items={team} max={6} aria-label="Project team" />
 <AvatarGroup items={team} max={2} aria-label="Project team" />
 <AvatarGroup
   items={team}
@@ -37,15 +57,23 @@
   aria-label="Equipo del proyecto"
 />`;
 
-  const sizeCode = `
+  const sizeCode = `${setup('AvatarGroup')}
 <AvatarGroup items={team} max={3} size={24} aria-label="Project team" />
 <AvatarGroup items={team} max={3} size={40} aria-label="Project team" />
 <AvatarGroup items={team} max={3} size={56} aria-label="Project team" />`;
 
-  const tooltipCode = `<script>
-  import { Avatar, AvatarGroup, Tooltip } from 'fluentui-svelte';
-<\/script>
+  const tooltipCode = `${setup(
+    'Avatar, AvatarGroup, Tooltip',
+    `
 
+  const roles = {
+    'Ana Ruiz': 'Product designer',
+    'Max Mustermann': 'Engineer',
+    'Kim Lee': 'Engineer',
+    'Jo Park': 'Product manager'
+  };
+  const roleOf = (name) => roles[name] ?? 'Team member';`
+  )}
 <AvatarGroup items={team} max={4} aria-label="Project team">
   {#snippet avatar({ props })}
     <Tooltip withArrow content="{props.name}, {roleOf(props.name)}">
@@ -56,14 +84,25 @@
       {/snippet}
     </Tooltip>
   {/snippet}
-</AvatarGroup>`;
+</AvatarGroup>
+
+<style>
+  .avatar-button {
+    display: inline-flex;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+  }
+</style>`;
 </script>
 
 ### {m.avatar_group_layout_title()}
 
 <p><I18nMarkupMessage message={m.avatar_group_layout_description} /></p>
 
-<Showcase columns={3} minHeight="160px" code={layoutCode} disablePanZoom showOverflow>
+<Showcase columns={2} minHeight="200px" code={layoutCode} disablePanZoom showOverflow>
   <figure>
     <AvatarGroup items={team} max={4} layout="stack" aria-label="Project team" />
     <figcaption>stack</figcaption>
@@ -76,6 +115,10 @@
     <AvatarGroup items={team} size={48} layout="pie" aria-label="Project team" />
     <figcaption>pie</figcaption>
   </figure>
+  <figure>
+    <AvatarGroup items={team} max={3} layout="stack-pie" aria-label="Project team" />
+    <figcaption>stack-pie</figcaption>
+  </figure>
 </Showcase>
 
 ### {m.avatar_group_overflow_title()}
@@ -84,8 +127,8 @@
 
 <Showcase columns={3} minHeight="160px" code={overflowCode} disablePanZoom showOverflow>
   <figure>
-    <AvatarGroup items={team} max={4} aria-label="Project team" />
-    <figcaption>max={4}</figcaption>
+    <AvatarGroup items={team} max={6} aria-label="Project team" />
+    <figcaption>max={6}</figcaption>
   </figure>
   <figure>
     <AvatarGroup items={team} max={2} aria-label="Project team" />

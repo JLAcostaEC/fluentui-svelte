@@ -8,16 +8,16 @@
 <!-- DO NOT EDIT THIS SECTION (propsmith generated) -->
 <!-- props:AvatarGroupProps -->
 
-| Name              | Type                                       | Default                                                                | Description                                                                                |
-| ----------------- | ------------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `items`           | `AvatarProps[]`                            |                                                                        | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_items} />`            |
-| `max`             | `number`                                   | `items.length`                                                         | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_max} />`              |
-| `size`            | `number`                                   | `32`                                                                   | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_size} />`             |
-| `layout`          | `'stack'` &#124; `'spread'` &#124; `'pie'` | `'stack'`                                                              | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_layout} />`           |
-| `overflowLabel`   | `(names: string[]) => string`              | `` (names) => `${names.length} more people` ``                         | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_overflow_label} />`   |
-| `overflowTooltip` | `(names: string[]) => string`              | `(names) => names.length <= 3 ? names.join(', ') : 'View more people'` | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_overflow_tooltip} />` |
-| `avatar`          | `Snippet`                                  |                                                                        | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_avatar} />`           |
-| `ref` _bindable_  | `HTMLDivElement` &#124; `null`             |                                                                        | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_ref} />`              |
-| HTML Attributes   |                                            |                                                                        |                                                                                            |
+| Name              | Type                                                            | Default                                                                | Description                                                                                |
+| ----------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `items`           | `AvatarProps[]`                                                 |                                                                        | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_items} />`            |
+| `max`             | `number`                                                        | `items.length`                                                         | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_max} />`              |
+| `size`            | `number`                                                        | `32`                                                                   | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_size} />`             |
+| `layout`          | `'stack'` &#124; `'spread'` &#124; `'pie'` &#124; `'stack-pie'` | `'stack'`                                                              | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_layout} />`           |
+| `overflowLabel`   | `(names: string[]) => string`                                   | `` (names) => `${names.length} more people` ``                         | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_overflow_label} />`   |
+| `overflowTooltip` | `(names: string[]) => string`                                   | `(names) => names.length <= 3 ? names.join(', ') : 'View more people'` | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_overflow_tooltip} />` |
+| `avatar`          | `Snippet`                                                       |                                                                        | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_avatar} />`           |
+| `ref` _bindable_  | `HTMLDivElement` &#124; `null`                                  |                                                                        | `<I18nMarkupMessage message={m.generated_fs_avatar_group_props_props_ref} />`              |
+| HTML Attributes   |                                                                 |                                                                        |                                                                                            |
 
 <!-- /props:AvatarGroupProps -->

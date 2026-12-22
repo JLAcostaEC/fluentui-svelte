@@ -21,9 +21,11 @@ export type AvatarGroupProps = {
 	 * `spread`: the avatars are separated by a gap.
 	 *
 	 * `pie`: up to 3 avatars share one circle.
+	 *
+	 * `stack-pie`: the first `max` avatars are stacked, and the next 3 share a pie at the end of the stack.
 	 * @default 'stack'
 	 */
-	layout?: 'stack' | 'spread' | 'pie';
+	layout?: 'stack' | 'spread' | 'pie' | 'stack-pie';
 	/** The accessible name of the `+N` button. It receives the names of the hidden avatars.
 	 * @default (names) => `${names.length} more people`
 	 */

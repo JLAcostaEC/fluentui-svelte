@@ -91,7 +91,7 @@
 	"avatar_colorful_title": "Color: colorful",
 	"avatar_description": "An {#code}Avatar{/code} is a graphical representation of a user, team, or entity.",
 	"avatar_group_description": "An {#code}AvatarGroup{/code} shows a group of people as avatars.",
-	"avatar_group_layout_description": "{#code}stack{/code} overlaps the avatars and cuts each one around the next. {#code}spread{/code} separates them with a gap. {#code}pie{/code} splits one circle between up to three avatars, and the rest go to the {#code}+N{/code} button.",
+	"avatar_group_layout_description": "{#code}stack{/code} overlaps the avatars and cuts each one around the next. {#code}spread{/code} separates them with a gap. {#code}pie{/code} splits one circle between up to three avatars. {#code}stack-pie{/code} stacks the first {#code}max{/code} avatars and puts the next three in a pie at the end of the stack. The rest go to the {#code}+N{/code} button.",
 	"avatar_group_layout_title": "Layout",
 	"avatar_group_overflow_description": "Hovering the {#code}+N{/code} button shows the hidden names, or {#code}View more people{/code} when there are more than three. Clicking it opens the list of hidden people. {#code}overflowTooltip{/code} changes the hover text and {#code}overflowLabel{/code} the accessible name of the button.",
 	"avatar_group_overflow_title": "Overflow",

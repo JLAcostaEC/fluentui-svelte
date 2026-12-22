@@ -91,7 +91,7 @@
 	"avatar_colorful_title": "Color: colorido",
 	"avatar_description": "Un {#code}Avatar{/code} es una representación gráfica de un usuario, equipo o entidad.",
 	"avatar_group_description": "Un {#code}AvatarGroup{/code} muestra un grupo de personas como avatares.",
-	"avatar_group_layout_description": "{#code}stack{/code} superpone los avatares y recorta cada uno alrededor del siguiente. {#code}spread{/code} los separa con un espacio. {#code}pie{/code} reparte un círculo entre hasta tres avatares, y el resto va al botón {#code}+N{/code}.",
+	"avatar_group_layout_description": "{#code}stack{/code} superpone los avatares y recorta cada uno alrededor del siguiente. {#code}spread{/code} los separa con un espacio. {#code}pie{/code} reparte un círculo entre hasta tres avatares. {#code}stack-pie{/code} superpone los primeros {#code}max{/code} avatares y pone los tres siguientes en un pie al final. El resto va al botón {#code}+N{/code}.",
 	"avatar_group_layout_title": "Disposición",
 	"avatar_group_overflow_description": "Al pasar el mouse sobre el botón {#code}+N{/code} se muestran los nombres ocultos, o {#code}View more people{/code} cuando son más de tres. Al hacer click se abre la lista de personas ocultas. {#code}overflowTooltip{/code} cambia el texto del hover y {#code}overflowLabel{/code} el nombre accesible del botón.",
 	"avatar_group_overflow_title": "Desbordamiento",

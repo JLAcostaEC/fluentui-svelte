@@ -19,17 +19,21 @@
 		...attributes
 	}: AvatarGroupProps = $props();
 
-	const limit = $derived(Math.max(0, Math.min(max ?? items.length, layout === 'pie' ? 3 : items.length)));
-	const visible = $derived(items.slice(0, limit));
-	const hidden = $derived(items.slice(limit));
+	const limit = $derived(Math.max(0, Math.min(max ?? items.length, items.length)));
+	/** The avatars shown one by one: none in a pie, the first `max` everywhere else. */
+	const stacked = $derived(layout === 'pie' ? [] : items.slice(0, limit));
+	/** `pie` puts the first 3 in the pie, `stack-pie` the 3 that follow the stack. */
+	const pieStart = $derived(layout === 'pie' ? 0 : layout === 'stack-pie' ? limit : items.length);
+	const pied = $derived(items.slice(pieStart, layout === 'pie' ? Math.min(limit, 3) : pieStart + 3));
+	const hidden = $derived(items.slice(stacked.length + pied.length));
 	const hiddenNames = $derived(hidden.map((item) => item.name ?? 'Avatar'));
 
 	/** A pie slice crops a square avatar: halves keep the full size, quarters take half of it. */
-	const pieSize = (index: number) => (visible.length === 3 && index > 0 ? Math.round(size / 2) : size);
+	const pieSize = (index: number) => (pied.length === 3 && index > 0 ? Math.round(size / 2) : size);
 
-	const avatarProps = (item: AvatarProps, index: number): AvatarProps =>
-		layout === 'pie'
-			? { ...item, size: pieSize(index), shape: 'square', badge: undefined, active: undefined }
+	const avatarProps = (item: AvatarProps, index: number, inPie: boolean): AvatarProps =>
+		inPie
+			? { ...item, size: pieSize(index - pieStart), shape: 'square', badge: undefined, active: undefined }
 			: { ...item, size };
 
 	let tooltipOpen = $state(false);
@@ -65,11 +69,11 @@
     <AvatarGroup max={3} items={[{ name: 'Ana Ruiz' }, { name: 'Max Mustermann' }, { name: 'Kim Lee' }, { name: 'Jo Park' }]} />
     ```
  -->
-{#snippet renderAvatar(item: AvatarProps, index: number)}
+{#snippet renderAvatar(item: AvatarProps, index: number, inPie: boolean)}
 	{#if avatar}
-		{@render avatar({ props: avatarProps(item, index), index })}
+		{@render avatar({ props: avatarProps(item, index, inPie), index })}
 	{:else}
-		<Avatar {...avatarProps(item, index)} />
+		<Avatar {...avatarProps(item, index, inPie)} />
 	{/if}
 {/snippet}
 
@@ -95,18 +99,17 @@
 	class={['fs-avatar-group', layout, classes]}
 	style="--fs-avatar-group-size: {pxToRem(size)}; {style ?? ''}"
 >
-	{#if layout === 'pie'}
-		{#if visible.length}
-			<span class={['pie', `count-${visible.length}`]}>
-				{#each visible as item, index (index)}
-					<span class="slice">{@render renderAvatar(item, index)}</span>
+	{#each stacked as item, index (index)}
+		<span class="item">{@render renderAvatar(item, index, false)}</span>
+	{/each}
+	{#if pied.length}
+		<span class="item pie-item">
+			<span class={['pie', `count-${pied.length}`]}>
+				{#each pied as item, index (index)}
+					<span class="slice">{@render renderAvatar(item, pieStart + index, true)}</span>
 				{/each}
 			</span>
-		{/if}
-	{:else}
-		{#each visible as item, index (index)}
-			<span class="item">{@render renderAvatar(item, index)}</span>
-		{/each}
+		</span>
 	{/if}
 	{#if hidden.length}
 		<Tooltip
@@ -156,14 +159,15 @@
 			display: inline-flex;
 			flex-shrink: 0;
 		}
-		&.stack .item:not(:first-child) {
+		&:is(.stack, .stack-pie) .item:not(:first-child) {
 			margin-left: calc(var(--fs-avatar-group-size) / -4);
 		}
 		/*
 		 * Each avatar is cut where the next one overlaps it, so the next one sits on top with a gap around it.
 		 * The mask goes on the avatar, not the item: a tooltip rendered inside the item must stay whole.
 		 */
-		&.stack .item:not(:last-child) :global(.fs-avatar) {
+		&:is(.stack, .stack-pie) .item:not(:last-child, .pie-item) :global(.fs-avatar),
+		&.stack-pie .pie-item:not(:last-child) .pie {
 			--fs-mask: radial-gradient(
 				circle at calc(var(--fs-avatar-group-size) * 1.25) 50%,
 				transparent calc(var(--fs-avatar-group-size) / 2 + var(--fs-avatar-group-gap)),

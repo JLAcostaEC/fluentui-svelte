@@ -156,8 +156,11 @@
 </svelte:element>
 
 <style>
-	.fs-card {
+	/* Zero specificity: a class passed to the card can change its display. */
+	:where(.fs-card) {
 		display: flex;
+	}
+	.fs-card {
 		position: relative;
 		border-radius: var(--fs-control-overlay-border-radius);
 		background-clip: padding-box;

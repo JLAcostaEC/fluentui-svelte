@@ -80,6 +80,18 @@ describe('enableTabspot', () => {
 		await expect.element(edit).toHaveAttribute('tabindex', '-1');
 	});
 
+	it.each(['cell', 'group'] as const)('toggles the only control of a %s cell with Space', async (cellFocusMode) => {
+		render(TableTestWrapper, { enableTabspot: true, cellFocusMode, cellCheckbox: true });
+		const cell = page.getByRole('gridcell').nth(1);
+		await page.getByRole('gridcell').first().click();
+		await userEvent.keyboard('{ArrowRight}');
+		await expect.element(cell).toHaveFocus();
+
+		await userEvent.keyboard(' ');
+		await expect.element(page.getByRole('checkbox', { name: 'Done Meeting notes' })).toBeChecked();
+		await expect.element(cell).toHaveFocus();
+	});
+
 	it('never lands on a cell that asked for no focus', async () => {
 		render(TableTestWrapper, { enableTabspot: true, cellFocusMode: 'none' });
 		const cells = page.getByRole('gridcell');

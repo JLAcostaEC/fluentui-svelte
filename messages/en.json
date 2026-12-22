@@ -1169,7 +1169,7 @@
 	"generated_fs_table_props_props_as": "The HTML element to render the table as. Defaults to a {#code}div{/code} when {#code}noNativeElements{/code} is set.",
 	"generated_fs_table_props_props_column_sizing": "Per column limits, by column position.",
 	"generated_fs_table_props_props_column_widths": "The width of each column in pixels, by column position. Columns left out keep their own size.",
-	"generated_fs_table_props_props_enable_tabspot": "Moves the focus between cells with the arrow keys, through a single tab stop. It also switches the table over to the {#code}role=\"grid\"{/code} pattern, which that navigation requires.",
+	"generated_fs_table_props_props_enable_tabspot": "Moves the focus between cells with the arrow keys, through a single tab stop. It also switches the table over to the {#code}role=\"grid\"{/code} pattern, which that navigation requires. {#code}Space{/code} on a cell with a single control, such as a checkbox, activates that control.",
 	"generated_fs_table_props_props_no_native_elements": "Renders every table part as a {#code}div{/code} instead of a semantic table element. The layout switches from {#code}display: table{/code} to {#code}display: flex{/code}, which virtualization and sticky headers need.",
 	"generated_fs_table_props_props_no_row_borders": "Drops the line that separates one row from the next.",
 	"generated_fs_table_props_props_on_column_resize": "Called whenever a column is dragged or nudged to a new width.",

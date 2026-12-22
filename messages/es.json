@@ -1169,7 +1169,7 @@
 	"generated_fs_table_props_props_as": "El elemento HTML con el que se renderiza la tabla. Es un {#code}div{/code} por defecto cuando se establece {#code}noNativeElements{/code}.",
 	"generated_fs_table_props_props_column_sizing": "Límites por columna, según la posición de la columna.",
 	"generated_fs_table_props_props_column_widths": "El ancho de cada columna en píxeles, según la posición de la columna. Las columnas que se omitan conservan su propio tamaño.",
-	"generated_fs_table_props_props_enable_tabspot": "Mueve el foco entre celdas con las flechas, a través de una sola parada de tabulación. También cambia la tabla al patrón {#code}role=\"grid\"{/code}, que es lo que esa navegación exige.",
+	"generated_fs_table_props_props_enable_tabspot": "Mueve el foco entre celdas con las flechas, a través de una sola parada de tabulación. También cambia la tabla al patrón {#code}role=\"grid\"{/code}, que es lo que esa navegación exige. {#code}Space{/code} en una celda con un solo control, como un checkbox, activa ese control.",
 	"generated_fs_table_props_props_no_native_elements": "Renderiza cada parte de la tabla como un {#code}div{/code} en lugar de un elemento semántico de tabla. La maquetación pasa de {#code}display: table{/code} a {#code}display: flex{/code}, que es lo que necesitan la virtualización y los encabezados fijos.",
 	"generated_fs_table_props_props_no_row_borders": "Elimina la línea que separa una fila de la siguiente.",
 	"generated_fs_table_props_props_on_column_resize": "Se llama cada vez que una columna se arrastra o se ajusta a un ancho nuevo.",

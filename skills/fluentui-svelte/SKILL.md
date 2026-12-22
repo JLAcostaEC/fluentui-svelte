@@ -51,6 +51,8 @@ keys do not move focus inside lists, menus, trees and tables.
 </FluentUISvelte>
 ```
 
+- `theme.css` defines the Fluent 2 spacing ramp: `--fs-spacing-none`, `-xxs` (2px), `-xs` (4px), `-s-nudge` (6px), `-s`
+  (8px), `-m-nudge` (10px), `-m` (12px), `-l` (16px), `-xl` (20px), `-xxl` (24px) and `-xxxl` (32px).
 - Dark mode: pick **one** of `class-darkmode.css` (a `dark` class on `<html>`, which `<ModeWatcher />` from
   `mode-watcher` sets; switch it with `setMode('dark' | 'light' | 'system')` or `toggleMode()`) and
   `media-darkmode.css` (follows `prefers-color-scheme`, no JavaScript). `mode-watcher` is already a dependency of

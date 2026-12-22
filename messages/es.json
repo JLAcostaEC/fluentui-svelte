@@ -1485,6 +1485,8 @@
 	"gs_required_css_description_after_code": "archivo:",
 	"gs_required_css_description_before_code": "Necesitas importar los archivos CSS en tu proyecto. Puedes hacerlo agregando la siguiente línea a tu archivo principal",
 	"gs_required_css_title": "Archivos CSS requeridos",
+	"gs_spacing_description": "{#code}theme.css{/code} define la escala de espaciado de Fluent 2 como tokens {#code}--fs-spacing-*{/code}. Úsalos para los gaps, márgenes y padding de tu propio layout, para que mantenga el ritmo de los componentes.",
+	"gs_spacing_title": "Tokens de espaciado",
 	"gs_yarn_label": "Yarn:",
 	"header_change_language": "Cambiar Idioma",
 	"header_dark_mode": "Modo Oscuro",

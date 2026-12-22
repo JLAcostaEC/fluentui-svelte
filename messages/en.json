@@ -1485,6 +1485,8 @@
 	"gs_required_css_description_after_code": "file:",
 	"gs_required_css_description_before_code": "You need to import the CSS files in your project. You can do this by adding the following line to your main",
 	"gs_required_css_title": "Required CSS files",
+	"gs_spacing_description": "{#code}theme.css{/code} defines the Fluent 2 spacing ramp as {#code}--fs-spacing-*{/code} tokens. Use them for the gaps, margins and padding of your own layout, so it keeps the rhythm of the components.",
+	"gs_spacing_title": "Spacing tokens",
 	"gs_yarn_label": "Yarn:",
 	"header_change_language": "Change Language",
 	"header_dark_mode": "Dark Mode",

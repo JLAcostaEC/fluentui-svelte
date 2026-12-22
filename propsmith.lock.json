@@ -3726,22 +3726,30 @@
     },
     "generated_fs_portal_props_props_children": {
       "en": "a742d115",
-      "locales": {},
+      "locales": {
+        "es": "a742d115"
+      },
       "source": "src/lib/components/portal/types.ts#PortalProps.children"
     },
     "generated_fs_portal_props_props_disabled": {
       "en": "1fdfc493",
-      "locales": {},
+      "locales": {
+        "es": "1fdfc493"
+      },
       "source": "src/lib/components/portal/types.ts#PortalProps.disabled"
     },
     "generated_fs_portal_props_props_mount_node": {
       "en": "bd99c117",
-      "locales": {},
+      "locales": {
+        "es": "bd99c117"
+      },
       "source": "src/lib/components/portal/types.ts#PortalProps.mountNode"
     },
     "generated_fs_portal_props_props_ref": {
       "en": "9beb767d",
-      "locales": {},
+      "locales": {
+        "es": "9beb767d"
+      },
       "source": "src/lib/components/portal/types.ts#PortalProps.ref"
     },
     "generated_fs_progress_bar_props_props_class": {
@@ -4989,6 +4997,13 @@
         "es": "05e28df9"
       },
       "source": "src/lib/components/table/types.ts#TableCellProps.ref"
+    },
+    "generated_fs_table_cell_props_props_row_header": {
+      "en": "515d51aa",
+      "locales": {
+        "es": "515d51aa"
+      },
+      "source": "src/lib/components/table/types.ts#TableCellProps.rowHeader"
     },
     "generated_fs_table_header_cell_props_props_as": {
       "en": "92737fc7",

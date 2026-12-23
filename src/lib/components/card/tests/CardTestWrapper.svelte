@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Card, CardPreview, CardHeader, CardFooter } from '#lib/index.js';
+	import { Card, CardPreview, CardHeader, CardFooter, Checkbox } from '#lib/index.js';
 	import type { CardHeaderProps, CardPreviewProps, CardProps } from '#lib/components/card/types.js';
 
 	const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
@@ -19,7 +19,7 @@
 	}: Partial<CardProps<'div'>> &
 		Partial<Pick<CardHeaderProps, 'title' | 'image' | 'imageAlt' | 'description' | 'headingLevel'>> &
 		Partial<Pick<CardPreviewProps, 'logoAlt'>> & {
-			part?: 'content' | 'header' | 'preview' | 'footer' | 'full';
+			part?: 'content' | 'checkbox' | 'header' | 'preview' | 'footer' | 'full';
 			logoSrc?: string;
 			/** Renders the title of the header as a snippet instead of a string. */
 			snippetTitle?: boolean;
@@ -55,6 +55,9 @@
 	{/if}
 	{#if part === 'content'}
 		<p data-testid="card-content">Card content</p>
+	{/if}
+	{#if part === 'checkbox'}
+		<Checkbox aria-label="Content option" />
 	{/if}
 	{#if part === 'footer' || part === 'full'}
 		<CardFooter action={withAction ? actionSnippet : undefined} data-testid="card-footer" />

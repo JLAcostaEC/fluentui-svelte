@@ -3,7 +3,7 @@
 	import { on } from 'svelte/events';
 	import { useDebounce } from 'runed';
 	import { COMPONENT_NAME, getMenuContext } from './menu.svelte.ts';
-	import { preventDefault } from '#internal';
+	import { ignoreCancelled, preventDefault } from '#internal';
 	import { VIRTUAL_ELEMENT } from '#constants';
 
 	let {
@@ -79,7 +79,11 @@
 	onMount(() => {
 		_state.ref ??= VIRTUAL_ELEMENT;
 
-		const off = on(ref ? ref : document.body, 'contextmenu', preventDefault(debounced));
+		const off = on(
+			ref ? ref : document.body,
+			'contextmenu',
+			preventDefault((e: MouseEvent) => debounced(e).catch(ignoreCancelled))
+		);
 
 		return () => {
 			off();

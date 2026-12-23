@@ -4,7 +4,7 @@
 	import { COMPONENT_NAME, getIntroTransition, getMenuContext } from './menu.svelte.ts';
 	import { flip, hide, offset, shift } from '@floating-ui/dom';
 	import { useDebounce } from 'runed';
-	import { floating, flyToOffset, getCSSDuration, reactiveBoundingRect } from '#internal';
+	import { floating, flyToOffset, getCSSDuration, ignoreCancelled, reactiveBoundingRect } from '#internal';
 	import { getReducedMotion } from '#lib/providers/fluentui-svelte/fluentui-svelte.js';
 	import type { MenuPopoverProps } from './types.ts';
 
@@ -95,7 +95,7 @@
 		bind:this={element}
 		class="fs-menu-popover"
 		hidden={!opened}
-		onmouseleave={openOnHover ? (e: MouseEvent) => debounced(e) : undefined}
+		onmouseleave={openOnHover ? (e: MouseEvent) => debounced(e).catch(ignoreCancelled) : undefined}
 		{@attach opened && ref ? floating(ref, config) : undefined}
 		style={`--position: ${config.strategy}; --min-width: ${isRefAnElement && !isSubMenu ? `${boundingElement.rect.width}px` : 'max-content'};`}
 		in:flyToOffset={opened && isRefAnElement

@@ -58,6 +58,11 @@ export function preventDefault<E extends Event = Event>(fn: EventHandler<E>): Ev
 	};
 }
 
+/** Rejection handler for a debounced call: ignores a cancelled call and rethrows any other error. */
+export const ignoreCancelled = (error: unknown) => {
+	if (error !== 'Cancelled') throw error;
+};
+
 /** Method syntax keeps `event` bivariant, so handlers typed with a narrower `currentTarget` are accepted. */
 type BivariantHandler<E extends Event> = { bivarianceHack(event: E): unknown }['bivarianceHack'];
 

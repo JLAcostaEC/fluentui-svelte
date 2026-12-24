@@ -25,6 +25,9 @@
 		readonly,
 		disabled,
 		hideActionButtons,
+		increaseLabel = 'Increase Number',
+		decreaseLabel = 'Decrease Number',
+		openLabel = 'Open',
 		...attributes
 	}: NumberBoxProps = $props();
 
@@ -79,14 +82,14 @@
 >
 	<!-- The steppers are action buttons too, so `hideActionButtons` hides them. -->
 	{#if !hideActionButtons && variant === 'inline'}
-		<TextBoxButton aria-label="Increase Number" disabled={locked} onclick={() => step(1)}>
+		<TextBoxButton aria-label={increaseLabel} disabled={locked} onclick={() => step(1)}>
 			<ChevronUpFilled />
 		</TextBoxButton>
-		<TextBoxButton aria-label="Decrease Number" disabled={locked} onclick={() => step(-1)}>
+		<TextBoxButton aria-label={decreaseLabel} disabled={locked} onclick={() => step(-1)}>
 			<ChevronDownFilled />
 		</TextBoxButton>
 	{:else if !hideActionButtons}
-		<TextBoxButton aria-label="Open" disabled={locked} onclick={() => (openFlyout = !openFlyout)}>
+		<TextBoxButton aria-label={openLabel} disabled={locked} onclick={() => (openFlyout = !openFlyout)}>
 			<ChevronUpDownFilled />
 		</TextBoxButton>
 		{#if openFlyout && !locked}
@@ -105,10 +108,10 @@
 			>
 				<Flyout>
 					<div class="flex-column">
-						<TextBoxButton aria-label="Increase Number" onclick={() => step(1)}>
+						<TextBoxButton aria-label={increaseLabel} onclick={() => step(1)}>
 							<ChevronUpFilled />
 						</TextBoxButton>
-						<TextBoxButton aria-label="Decrease Number" onclick={() => step(-1)}>
+						<TextBoxButton aria-label={decreaseLabel} onclick={() => step(-1)}>
 							<ChevronDownFilled />
 						</TextBoxButton>
 					</div>

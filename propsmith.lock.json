@@ -3479,6 +3479,27 @@
       },
       "source": "src/lib/components/menu/types.ts#MenuTriggerProps.shape"
     },
+    "generated_fs_number_box_props_props_decrease_label": {
+      "en": "82c90df8",
+      "locales": {
+        "es": "82c90df8"
+      },
+      "source": "src/lib/components/number-box/types.ts#NumberBoxProps.decreaseLabel"
+    },
+    "generated_fs_number_box_props_props_increase_label": {
+      "en": "eb5f01fe",
+      "locales": {
+        "es": "eb5f01fe"
+      },
+      "source": "src/lib/components/number-box/types.ts#NumberBoxProps.increaseLabel"
+    },
+    "generated_fs_number_box_props_props_open_label": {
+      "en": "5c5740c4",
+      "locales": {
+        "es": "5c5740c4"
+      },
+      "source": "src/lib/components/number-box/types.ts#NumberBoxProps.openLabel"
+    },
     "generated_fs_number_box_props_props_value": {
       "en": "e9500574",
       "locales": {

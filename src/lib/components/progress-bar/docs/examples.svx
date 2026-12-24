@@ -17,7 +17,8 @@
 
   const statusCode = `
 <ProgressBar value={50} status="paused" />
-<ProgressBar value={50} status="error" />`;
+<ProgressBar value={50} status="error" />
+<ProgressBar value={100} status="success" />`;
 </script>
 
 ### {m.global_value()}
@@ -53,4 +54,5 @@
 <Showcase minHeight="100px" columns={1} code={statusCode}>
   <ProgressBar value={50} status="paused" />
   <ProgressBar value={50} status="error" />
+  <ProgressBar value={100} status="success" />
 </Showcase>

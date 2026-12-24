@@ -97,8 +97,14 @@
 				fill: var(--fs-system-critical);
 			}
 		}
+		&.status-success {
+			.progress-bar-track {
+				fill: var(--fs-system-success);
+			}
+		}
 		&.status-error.indeterminate,
-		&.status-paused.indeterminate {
+		&.status-paused.indeterminate,
+		&.status-success.indeterminate {
 			.progress-bar-track {
 				animation: none;
 				width: 100%;

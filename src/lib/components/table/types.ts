@@ -198,6 +198,8 @@ export type TableCellProps<Tag extends 'td' | 'div' = 'td'> = {
 	 * @default 'cell'
 	 */
 	focusMode?: CellFocusMode;
+	/** Makes the cell the header of its row: a `th` with `scope="row"`, or the `rowheader` role. */
+	rowHeader?: boolean;
 } & PolymorphicProps<Tag>;
 
 /** @propsmith TableSelectionCellProps */

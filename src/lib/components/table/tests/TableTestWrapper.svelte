@@ -44,7 +44,8 @@
 		columnSizing,
 		onColumnResize,
 		onclick,
-		onRowClick
+		onRowClick,
+		rowHeader
 	}: {
 		/** Puts a checkbox in the second cell of every row. */
 		cellCheckbox?: boolean;
@@ -62,6 +63,8 @@
 		invisible?: boolean;
 		description?: string;
 		actionsVisible?: boolean;
+		/** Makes the first cell of every row its row header. */
+		rowHeader?: boolean;
 		cellFocusMode?: CellFocusMode;
 		resizableColumns?: boolean;
 		columnWidths?: number[];
@@ -117,7 +120,7 @@
 							radioProps={{ 'aria-label': 'Select row' }}
 						/>
 					{/if}
-					<TableCell focusMode={variant === 'actions' ? 'group' : undefined}>
+					<TableCell {rowHeader} focusMode={variant === 'actions' ? 'group' : undefined}>
 						{#if variant === 'layout'}
 							<TableCellLayout {description}>{item}</TableCellLayout>
 						{:else if variant === 'actions'}

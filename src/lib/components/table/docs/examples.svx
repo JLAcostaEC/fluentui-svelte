@@ -278,6 +278,22 @@
   </TableBody>
 </Table>`;
 
+  const rowHeaderCode = `
+<Table aria-label="Files and their authors">
+  <TableHeader>
+    <TableRow>
+      <TableHeaderCell>File</TableHeaderCell>
+      <TableHeaderCell>Author</TableHeaderCell>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell rowHeader>Meeting notes</TableCell>
+      <TableCell>Max Mustermann</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>`;
+
   const layoutCode = `
 <TableCell>
   <TableCellLayout media={DocumentRegular} description="7h ago" appearance="primary" truncate>
@@ -665,6 +681,31 @@
       {#each items as item (item.file)}
         <TableRow>
           <TableCell>
+            <TableCellLayout media={item.icon}>{item.file}</TableCellLayout>
+          </TableCell>
+          <TableCell>{item.author}</TableCell>
+        </TableRow>
+      {/each}
+    </TableBody>
+  </Table>
+</Showcase>
+
+### {m.table_row_header_title()}
+
+<p class="fs-docs"><I18nMarkupMessage message={m.table_row_header_description} /></p>
+
+<Showcase columns={1} minHeight="260px" code={rowHeaderCode}>
+  <Table aria-label="Files and their authors">
+    <TableHeader>
+      <TableRow>
+        <TableHeaderCell>File</TableHeaderCell>
+        <TableHeaderCell>Author</TableHeaderCell>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      {#each items as item (item.file)}
+        <TableRow>
+          <TableCell rowHeader>
             <TableCellLayout media={item.icon}>{item.file}</TableCellLayout>
           </TableCell>
           <TableCell>{item.author}</TableCell>

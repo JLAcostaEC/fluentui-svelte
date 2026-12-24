@@ -5026,6 +5026,13 @@
       },
       "source": "src/lib/components/table/types.ts#TableCellProps.ref"
     },
+    "generated_fs_table_cell_props_props_row_header": {
+      "en": "515d51aa",
+      "locales": {
+        "es": "515d51aa"
+      },
+      "source": "src/lib/components/table/types.ts#TableCellProps.rowHeader"
+    },
     "generated_fs_table_header_cell_props_props_as": {
       "en": "92737fc7",
       "locales": {

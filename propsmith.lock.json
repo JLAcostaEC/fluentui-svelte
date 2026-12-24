@@ -672,6 +672,13 @@
       },
       "source": "src/lib/components/button/types.ts#ButtonProps.shape"
     },
+    "generated_fs_button_props_props_size": {
+      "en": "a8401486",
+      "locales": {
+        "es": "a8401486"
+      },
+      "source": "src/lib/components/button/types.ts#ButtonProps.size"
+    },
     "generated_fs_calendar_date_picker_props_props_button_props": {
       "en": "b8019def",
       "locales": {

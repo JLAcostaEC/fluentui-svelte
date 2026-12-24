@@ -8,6 +8,7 @@
 		appearance = 'accent',
 		class: classes,
 		shape = 'rounded',
+		size = 'medium',
 		disabled,
 		ref = $bindable(null),
 		onclick,
@@ -53,7 +54,7 @@
 	bind:this={ref}
 	disabled={disabled && as !== 'div' ? true : undefined}
 	aria-disabled={disabled && as !== 'div' ? true : undefined}
-	class={['fs-button', shape, appearance, classes]}
+	class={['fs-button', shape, size, appearance, classes]}
 	tabindex={_tabIndex ?? (as !== 'div' && (disabledFocusable || disabled) ? -1 : undefined)}
 	onclick={(e: MouseEvent) => invokeHandlers(e, [as === 'div', disabled], [onclick])}
 	onkeydown={(e: KeyboardEvent) => invokeHandlers(e, [as === 'div', disabled], [onkeydown])}
@@ -205,5 +206,19 @@
 	}
 	.fs-button.square {
 		border-radius: 0;
+	}
+	.fs-button.small {
+		font-size: var(--fs-caption-font-size);
+		line-height: var(--fs-caption-line-height);
+		padding: 0.188rem 0.5rem;
+		gap: 0.25rem;
+		& :global(svg.indicator) {
+			width: 0.75rem;
+		}
+	}
+	.fs-button.large {
+		font-size: var(--fs-subtitle2-font-size);
+		line-height: var(--fs-subtitle2-line-height);
+		padding: 0.5rem 1rem 0.625rem;
 	}
 </style>

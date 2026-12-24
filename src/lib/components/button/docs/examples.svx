@@ -2,6 +2,7 @@
   import { Button } from '#lib/index.js';
   import Showcase from '#site/components/showcase/showcase.svelte';
   import { m } from '#i18n/messages.js';
+  import { I18nMarkupMessage } from '@jlacostaec/paraglide-markup-svelte';
 
   const asCode = `
 <Button>I am a Button</Button>
@@ -12,6 +13,11 @@
 <Button shape="circular" />
 <Button />
 <Button shape="square" />`;
+
+  const sizeCode = `
+<Button size="small">Small</Button>
+<Button>Medium</Button>
+<Button size="large">Large</Button>`;
 
   const appearanceCode = `
 <Button appearance="accent" />
@@ -27,6 +33,16 @@
   <Button shape="circular" />
   <Button />
   <Button shape="square" />
+</Showcase>
+
+### {m.global_size()}
+
+<p><I18nMarkupMessage message={m.btn_size_description} /></p>
+
+<Showcase code={sizeCode} minHeight="100px" minZoom={1}>
+  <Button size="small">Small</Button>
+  <Button>Medium</Button>
+  <Button size="large">Large</Button>
 </Showcase>
 
 ### {m.global_appearance()}

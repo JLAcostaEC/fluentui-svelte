@@ -370,3 +370,21 @@ describe('attributes', () => {
 		await expect.element(el).toHaveClass('custom');
 	});
 });
+
+describe('layout', () => {
+	it('lets a class passed to the card change its display', async () => {
+		const style = document.createElement('style');
+		style.textContent = '.grid-card { display: grid; }';
+		document.head.appendChild(style);
+		render(CardTestWrapper, { class: 'grid-card', orientation: 'vertical' });
+		expect(getComputedStyle(document.querySelector('.fs-card')!).display).toBe('grid');
+		style.remove();
+	});
+
+	it('keeps the flex layout by default', async () => {
+		render(CardTestWrapper, { orientation: 'vertical' });
+		const card = getComputedStyle(document.querySelector('.fs-card')!);
+		expect(card.display).toBe('flex');
+		expect(card.flexDirection).toBe('column');
+	});
+});

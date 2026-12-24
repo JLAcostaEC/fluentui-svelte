@@ -1482,6 +1482,8 @@
 	"gs_provider_description_after_code": "file. It creates the shared context that components read for theme, reduced motion and keyboard navigation:",
 	"gs_provider_description_before_code": "Wrap your app with the FluentUISvelte provider in your root",
 	"gs_provider_optional_note": "The provider is optional, but a few features only work while it is mounted:",
+	"gs_provider_runtime_description": "Call {#code}getFluentUISvelteContext(){/code} in a component inside the provider. {#code}methods.setReducedMotion(true | false | null){/code} sets the reduced motion preference of the app, and {#code}null{/code} follows the system again. JS-driven transitions pick up the change at once, without a reload.",
+	"gs_provider_runtime_title": "Change preferences at runtime",
 	"gs_provider_title": "Provider Setup",
 	"gs_required_css_bullet1": "You can override the CSS variables by defining them in your app CSS file.",
 	"gs_required_css_bullet2_after_code": "folder and include it in your project directly if you want to modify it.",

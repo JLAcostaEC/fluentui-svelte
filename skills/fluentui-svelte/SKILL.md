@@ -56,7 +56,9 @@ keys do not move focus inside lists, menus, trees and tables.
   `media-darkmode.css` (follows `prefers-color-scheme`, no JavaScript). `mode-watcher` is already a dependency of
   the library. The provider does not render `<ModeWatcher />` for you.
 - `FluentUISvelte` takes only `children` (and an optional `tabspotInstance`). It has no theme or reduced-motion
-  props; reduced motion follows the operating system.
+  props; reduced motion follows the operating system until the app calls
+  `getFluentUISvelteContext().methods.setReducedMotion(true | false | null)` from a component inside the provider
+  (`null` follows the system again). `state.reducedMotion` holds the current value.
 - Everything is exported from the package root: `import { Button, Dialog } from 'fluentui-svelte'`.
 
 ## Rules every component follows

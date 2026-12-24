@@ -1482,6 +1482,8 @@
 	"gs_provider_description_after_code": "para crear el contexto compartido que los componentes leen para el tema, el movimiento reducido y la navegación por teclado:",
 	"gs_provider_description_before_code": "Envuelve tu aplicación con el proveedor FluentUISvelte en tu archivo raíz",
 	"gs_provider_optional_note": "El proveedor es opcional, pero algunas funcionalidades solo funcionan mientras está montado:",
+	"gs_provider_runtime_description": "Llama a {#code}getFluentUISvelteContext(){/code} en un componente dentro del proveedor. {#code}methods.setReducedMotion(true | false | null){/code} define la preferencia de movimiento reducido de la aplicación, y {#code}null{/code} vuelve a seguir al sistema. Las transiciones hechas con JS toman el cambio al instante, sin recargar.",
+	"gs_provider_runtime_title": "Cambiar preferencias en tiempo de ejecución",
 	"gs_provider_title": "Configuración del Proveedor",
 	"gs_required_css_bullet1": "Puedes sobrescribir las variables CSS definiéndolas en el archivo CSS de tu aplicación.",
 	"gs_required_css_bullet2_after_code": "e incluirlo directamente en tu proyecto si deseas modificarlo.",

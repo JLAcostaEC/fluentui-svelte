@@ -31,6 +31,11 @@ describe('rendering', () => {
 		expect(columns()).toEqual(['15', 'March', '2024']);
 	});
 
+	it('names the month in the given locale', async () => {
+		render(DatePicker, { value: '2024-03-15', locale: 'es' });
+		expect(columns()).toEqual(['15', 'marzo', '2024']);
+	});
+
 	it('carries the value on the underlying date input', async () => {
 		render(DatePicker, { value: '2024-03-15' });
 		await expect.element(page.selector('input[type="date"]')).toHaveValue('2024-03-15');

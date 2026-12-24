@@ -1,4 +1,11 @@
+/* The class decides the scheme, not the system: the canvas, scrollbars and native controls follow it. */
+html:root {
+	color-scheme: light;
+}
+
 :is(html:has(.dark), html.dark):root {
+	color-scheme: dark;
+
 	/* Text Colors */
 	--fs-text-primary: #fff;
 	--fs-text-secondary: #ffffffc5;

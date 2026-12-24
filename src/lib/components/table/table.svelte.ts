@@ -42,6 +42,23 @@ export const selectOnSpace: Attachment<HTMLElement> = (node) => {
 };
 
 /**
+ * `Space` on a focused cell activates the one control inside it, the way a pointer click on it would,
+ * without stepping into the cell first. A cell with several controls keeps waiting for `Enter`.
+ */
+export const activateOnSpace: Attachment<HTMLElement> = (node) => {
+	const onkeydown = (e: KeyboardEvent) => {
+		if (e.key !== ' ' || e.target !== node || e.defaultPrevented) return;
+		const controls = node.querySelectorAll<HTMLElement>(FOCUSABLE);
+		if (controls.length !== 1) return;
+		// Also keeps the row from reading the same Space as its own activation.
+		e.preventDefault();
+		controls[0].click();
+	};
+
+	return on(node, 'keydown', onkeydown);
+};
+
+/**
  * Resolves which column a cell sits in. A cell is always a direct child of its row, so its position
  * among its siblings is the column — nothing else in the markup knows it.
  *

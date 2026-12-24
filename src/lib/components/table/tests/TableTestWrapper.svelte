@@ -10,7 +10,8 @@
 		TableCell,
 		TableCellActions,
 		TableCellLayout,
-		TableSelectionCell
+		TableSelectionCell,
+		Checkbox
 	} from '#lib/index.js';
 	import type {
 		CellFocusMode,
@@ -22,6 +23,7 @@
 	} from '../types.ts';
 
 	let {
+		cellCheckbox,
 		size,
 		noNativeElements,
 		sortable,
@@ -44,6 +46,8 @@
 		onclick,
 		onRowClick
 	}: {
+		/** Puts a checkbox in the second cell of every row. */
+		cellCheckbox?: boolean;
 		size?: TableSize;
 		noNativeElements?: boolean;
 		sortable?: boolean;
@@ -126,7 +130,13 @@
 							{item}
 						{/if}
 					</TableCell>
-					<TableCell focusMode={cellFocusMode}>Max Mustermann</TableCell>
+					<TableCell focusMode={cellFocusMode}>
+						{#if cellCheckbox}
+							<Checkbox aria-label="Done {item}" />
+						{:else}
+							Max Mustermann
+						{/if}
+					</TableCell>
 				</TableRow>
 			{/each}
 		</TableBody>

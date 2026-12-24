@@ -1,5 +1,5 @@
 <script lang="ts" generics="Tag extends 'td' | 'div' = 'td'">
-	import { colIndex, focusGroup, getTag, requireTableContext } from './table.svelte.ts';
+	import { activateOnSpace, colIndex, focusGroup, getTag, requireTableContext } from './table.svelte.ts';
 	import type { TableCellProps, TableDOM } from './types.ts';
 
 	let {
@@ -44,6 +44,7 @@
 	style:width={width === undefined ? undefined : `${width}px`}
 	{@attach enableTabspot || resizableColumns ? colIndex((i) => (index = i)) : undefined}
 	{@attach enableTabspot && focusMode === 'group' ? focusGroup : undefined}
+	{@attach enableTabspot && focusMode !== 'none' ? activateOnSpace : undefined}
 >
 	{@render children?.()}
 </svelte:element>

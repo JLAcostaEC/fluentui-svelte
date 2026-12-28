@@ -1,5 +1,5 @@
 import type { Component, Snippet } from 'svelte';
-import type { Appearances, BeforeOrAfter, PolymorphicProps, Shapes } from '#types';
+import type { Appearances, BeforeOrAfter, PolymorphicProps, Shapes, Sizes } from '#types';
 
 export type ButtonGenerics = 'button' | 'a' | 'div';
 
@@ -21,6 +21,10 @@ export type ButtonProps<T extends ButtonGenerics = 'button'> = {
 	 * @default 'rounded'
 	 */
 	shape?: Shapes;
+	/** The size of the button: its text, padding and icons.
+	 * @default 'medium'
+	 */
+	size?: Sizes;
 	/** A button can have its content and borders styled for greater emphasis or to be subtle.
 	 * @default 'accent'
 	 */

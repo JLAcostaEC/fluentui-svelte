@@ -61,6 +61,7 @@ A button can have its content and borders styled for greater emphasis or to be s
 | `as`                | `'button'` &#124; `'a'` &#124; `'div'`            | `'button'`  | The DOM element to render.                                                             |
 | `disabled`          | `boolean`                                         |             | Disables the user interaction.                                                         |
 | `shape`             | `'circular'` &#124; `'rounded'` &#124; `'square'` | `'rounded'` | A button can be rounded, circular, or square.                                          |
+| `size`              | `'small'` &#124; `'medium'` &#124; `'large'`      | `'medium'`  | The size of the button: its text, padding and icons.                                   |
 | `appearance`        | `'accent'` &#124; `'standard'` &#124; `'subtle'`  | `'accent'`  | A button can have its content and borders styled for greater emphasis or to be subtle. |
 | `disabledFocusable` | `boolean`                                         | `false`     | When set, allows the button to be focusable even when it has been disabled.            |
 | `isMenuButton`      | `boolean`                                         |             | Add an icon that indicates the button triggers a menu.                                 |

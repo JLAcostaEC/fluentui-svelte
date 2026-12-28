@@ -110,3 +110,21 @@ describe('event handlers', () => {
 		expect(onkeydown).not.toHaveBeenCalled();
 	});
 });
+
+describe('size', () => {
+	it('grows from small to large', async () => {
+		render(Button, { size: 'small' });
+		render(Button);
+		render(Button, { size: 'large' });
+		const [small, medium, large] = [...document.querySelectorAll('.fs-button')].map(
+			(el) => el.getBoundingClientRect().height
+		);
+		expect(small).toBeLessThan(medium);
+		expect(medium).toBeLessThan(large);
+	});
+
+	it('carries the size as a class, medium by default', async () => {
+		render(Button);
+		await expect.element(page.getByRole('button')).toHaveClass('medium');
+	});
+});

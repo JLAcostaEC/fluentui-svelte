@@ -33,6 +33,11 @@ export { default as AutoSuggestBoxOption } from './components/auto-suggest-box/o
 export { default as Avatar } from './components/avatar/avatar.svelte';
 // End Avatar Component
 
+// Start AvatarGroup Component
+export { default as AvatarGroup } from './components/avatar-group/avatar-group.svelte';
+export type { AvatarGroupProps } from './components/avatar-group/types.js';
+// End AvatarGroup Component
+
 // Start Badge Component
 export { default as Badge } from './components/badge/badge.svelte';
 export { default as BadgeIcon } from './components/badge/badge-icon.svelte';

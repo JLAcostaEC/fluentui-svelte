@@ -109,7 +109,7 @@
 	{/if}
 	<div
 		class={['showcase', { backdrop: !effectiveDisabled }]}
-		style:display={showCode ? 'none' : 'block'}
+		style:display={showCode ? 'none' : 'grid'}
 		style:min-height={minHeight}
 		style:--showcase-overflow={showOverflow ? 'visible' : 'hidden'}
 	>

@@ -96,6 +96,7 @@
 | `as`             | `'td'` &#124; `'div'`                          | `'td'`   | `<I18nMarkupMessage message={m.generated_fs_table_cell_props_props_as} />`         |
 | `ref` _bindable_ | `HTMLTableCellElement` &#124; `HTMLDivElement` |          | `<I18nMarkupMessage message={m.generated_fs_table_cell_props_props_ref} />`        |
 | `focusMode`      | `'cell'` &#124; `'group'` &#124; `'none'`      | `'cell'` | `<I18nMarkupMessage message={m.generated_fs_table_cell_props_props_focus_mode} />` |
+| `rowHeader`      | `boolean`                                      |          | `<I18nMarkupMessage message={m.generated_fs_table_cell_props_props_row_header} />` |
 | HTML Attributes  |                                                |          |                                                                                    |
 
 <!-- /props:TableCellProps -->

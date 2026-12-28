@@ -367,3 +367,24 @@ describe('context', () => {
 		await expect(render(Component)).rejects.toThrow('No TableContext found for fs-table-.');
 	});
 });
+
+describe('row header cell', () => {
+	it('renders a th that heads its row', async () => {
+		render(TableTestWrapper, { rowHeader: true });
+		const cell = page.getByRole('rowheader').first();
+		await expect.element(cell).toHaveTextContent('Meeting notes');
+		expect(cell.element().tagName).toBe('TH');
+		await expect.element(cell).toHaveAttribute('scope', 'row');
+	});
+
+	it('reports the rowheader role without native elements', async () => {
+		render(TableTestWrapper, { rowHeader: true, noNativeElements: true });
+		const cell = page.getByRole('rowheader').first();
+		expect(cell.element().tagName).toBe('DIV');
+	});
+
+	it('stays a row header in a grid', async () => {
+		render(TableTestWrapper, { rowHeader: true, enableTabspot: true });
+		await expect.element(page.getByRole('rowheader').first()).toBeInTheDocument();
+	});
+});

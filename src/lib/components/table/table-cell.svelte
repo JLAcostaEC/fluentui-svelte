@@ -6,6 +6,7 @@
 		as,
 		ref = $bindable(null),
 		focusMode = 'cell',
+		rowHeader = false,
 		class: classes,
 		children,
 		...attributes
@@ -16,6 +17,8 @@
 	const noNativeElements = $derived(context.config.noNativeElements);
 
 	const _as = $derived(getTag(as, 'td', noNativeElements));
+	/** A native row header is a `th`, the one place where the cell does not render the `td` it is typed as. */
+	const tag = $derived(rowHeader && _as === 'td' ? 'th' : _as);
 
 	/** A `grid` has no `cell`, only `gridcell`, so arrow navigation renames what the cell reports. */
 	const enableTabspot = $derived(context.config.enableTabspot);
@@ -35,10 +38,19 @@
 </script>
 
 <svelte:element
-	this={_as}
+	this={tag}
 	{...attributes}
 	bind:this={ref as TableDOM[Tag]}
-	role={enableTabspot ? 'gridcell' : _as === 'div' ? 'cell' : undefined}
+	role={rowHeader
+		? tag === 'div' || enableTabspot
+			? 'rowheader'
+			: undefined
+		: enableTabspot
+			? 'gridcell'
+			: _as === 'div'
+				? 'cell'
+				: undefined}
+	scope={tag === 'th' ? 'row' : undefined}
 	data-fs-focus-mode={enableTabspot ? focusMode : undefined}
 	class={['fs-table-cell', { flex: _as === 'div', sized: width !== undefined }, classes]}
 	style:width={width === undefined ? undefined : `${width}px`}
@@ -56,6 +68,9 @@
 		vertical-align: middle;
 		/* The anchor `TableCellActions` pins itself to. */
 		position: relative;
+		/* A row header looks like the other cells of its row. */
+		text-align: start;
+		font-weight: inherit;
 		&:focus-visible {
 			outline: 0.125rem solid var(--fs-focus-stroke-outer);
 			outline-offset: -0.125rem;

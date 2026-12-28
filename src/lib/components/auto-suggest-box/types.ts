@@ -83,7 +83,10 @@ export type AutoSuggestBoxProps = {
 	 * @type ListViewItemProps
 	 */
 	listViewProps?: Omit<ListViewItemProps, 'as' | 'role' | 'ref' | 'navigationMode' | 'selectedItems'>;
-} & Pick<TextBoxProps, 'shape' | 'type' | 'placeholder' | 'hideActionButtons' | 'textChanged' | 'onClear'> &
+} & Pick<
+	TextBoxProps,
+	'shape' | 'type' | 'placeholder' | 'hideActionButtons' | 'textChanged' | 'onClear' | 'contentBefore' | 'contentAfter'
+> &
 	Omit<HTMLInputAttributes, 'value' | 'type' | 'role' | 'size' | 'placeholder'>;
 
 /**

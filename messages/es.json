@@ -80,6 +80,8 @@
 	"asb_multiselect_title": "Selección múltiple",
 	"asb_open_on_focus_description": "Usa la propiedad {#code}openOnFocus{/code} para mostrar sugerencias en cuanto la caja de texto recibe el foco, antes de escribir.",
 	"asb_open_on_focus_title": "Abrir al enfocar",
+	"asb_shortcut_description": "Usa {#code}contentAfter{/code} para mostrar una pista de atajo de teclado, como {#code}Ctrl+K{/code}, al final del cuadro de texto. {#code}contentBefore{/code} coloca contenido al inicio. Ambos aceptan un string, un snippet o un componente.",
+	"asb_shortcut_title": "Pista de atajo",
 	"asb_suggestions_description": "Las sugerencias se proporcionan como elementos hijos {#code}<AutoSuggestBoxOption>{/code} del {#code}AutoSuggestBox{/code}. A medida que el usuario escribe, se mostrarán las opciones coincidentes.",
 	"asb_virtualization_description": "Renderiza por ventanas conjuntos grandes de sugerencias conectando {#code}AutoSuggestBox{/code} a una lista virtual mediante la propiedad {#code}virtualizer{/code}.",
 	"asb_virtualization_filtering_description": "Una lista virtualizada debe filtrar sus propios datos e informar la longitud filtrada mediante virtualizer.size.",

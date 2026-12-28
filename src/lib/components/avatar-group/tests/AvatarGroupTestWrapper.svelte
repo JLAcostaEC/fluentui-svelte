@@ -1,11 +1,15 @@
 <script lang="ts">
-	import { Avatar, AvatarGroup } from '#lib/index.js';
+	import { Avatar, AvatarGroup, FluentUISvelte } from '#lib/index.js';
+	import type { AvatarGroupProps } from '../types.ts';
 
-	const items = [{ name: 'Ana Ruiz' }, { name: 'Max Mustermann' }];
+	let { items = [{ name: 'Ana Ruiz' }, { name: 'Max Mustermann' }], ...props }: Partial<AvatarGroupProps> = $props();
 </script>
 
-<AvatarGroup {items}>
-	{#snippet avatar({ props, index })}
-		<span data-testid="custom-{index}"><Avatar {...props} /></span>
-	{/snippet}
-</AvatarGroup>
+<!-- The provider is what starts the tabspot engine. -->
+<FluentUISvelte>
+	<AvatarGroup {items} {...props}>
+		{#snippet avatar({ props, index })}
+			<span data-testid="custom-{index}"><Avatar {...props} /></span>
+		{/snippet}
+	</AvatarGroup>
+</FluentUISvelte>

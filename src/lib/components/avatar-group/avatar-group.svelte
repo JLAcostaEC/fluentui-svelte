@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { on } from 'svelte/events';
+	import { getTabspotAttributes } from 'tabspot';
 	import { Avatar, Tooltip } from '#lib/index.js';
 	import { pxToRem } from '#internal';
 	import type { AvatarProps } from '../avatar/type.ts';
@@ -19,7 +20,7 @@
 		...attributes
 	}: AvatarGroupProps = $props();
 
-	const limit = $derived(Math.max(0, Math.min(max ?? items.length, items.length)));
+	const limit = $derived(Math.trunc(Math.max(0, Math.min(max ?? items.length, items.length))));
 	/** The avatars shown one by one: none in a pie, the first `max` everywhere else. */
 	const stacked = $derived(layout === 'pie' ? [] : items.slice(0, limit));
 	/** `pie` puts the first 3 in the pie, `stack-pie` the 3 that follow the stack. */
@@ -36,12 +37,19 @@
 			? { ...item, size: pieSize(index - pieStart), shape: 'square', badge: undefined, active: undefined }
 			: { ...item, size };
 
+	const listTabspot = getTabspotAttributes({
+		root: { manageSpecialKeys: { Home: true, End: true } },
+		mover: { axis: 'vertical', items: 'li' }
+	});
+
 	let tooltipOpen = $state(false);
 	let showList = $state(false);
 	let overflowButton: HTMLButtonElement | null = $state(null);
 	let tooltipRef: HTMLElement | null = $state(null);
 
 	const closeList = () => {
+		// The focused row is about to go away: hand the focus back to the button.
+		if (showList && tooltipRef?.contains(document.activeElement)) overflowButton?.focus();
 		showList = false;
 		tooltipOpen = false;
 	};
@@ -79,9 +87,16 @@
 
 {#snippet overflowContent()}
 	{#if showList}
-		<ul class="fs-avatar-group-list">
+		<!-- The list comes before the button in the DOM, out of reach of the next Tab: it takes the focus when it opens. -->
+		<ul
+			{...listTabspot}
+			class="fs-avatar-group-list"
+			aria-label={overflowLabel(hiddenNames)}
+			{@attach (list) => list.querySelector('li')?.focus()}
+		>
 			{#each hidden as item, index (index)}
-				<li>
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+				<li tabindex={index === 0 ? 0 : -1}>
 					<Avatar {...item} size={24} active={undefined} aria-hidden="true" />
 					<span>{item.name ?? 'Avatar'}</span>
 				</li>
@@ -120,7 +135,7 @@
 			relationship="description"
 			withArrow
 			onVisibleChange={(visible) => {
-				if (!visible) showList = false;
+				if (!visible) closeList();
 			}}
 		>
 			{#snippet children(props, attach)}
@@ -254,7 +269,12 @@
 			display: flex;
 			align-items: center;
 			gap: 0.5rem;
+			border-radius: var(--fs-control-border-radius);
 			font-size: var(--fs-body2-font-size);
+			outline: none;
+			&:focus-visible {
+				outline: 0.125rem solid var(--fs-focus-stroke-outer);
+			}
 		}
 	}
 </style>

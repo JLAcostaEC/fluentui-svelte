@@ -78,7 +78,7 @@
   {#snippet avatar({ props })}
     <Tooltip withArrow content="{props.name}, {roleOf(props.name)}">
       {#snippet children(tooltipProps, attach)}
-        <button class="avatar-button" {...tooltipProps} {@attach attach}>
+        <button type="button" class="avatar-button" {...tooltipProps} {@attach attach}>
           <Avatar {...props} />
         </button>
       {/snippet}
@@ -155,7 +155,7 @@
     {#snippet avatar({ props })}
       <Tooltip withArrow content="{props.name}, {roleOf(props.name)}">
         {#snippet children(tooltipProps, attach)}
-          <button class="avatar-button" {...tooltipProps} {@attach attach}>
+          <button type="button" class="avatar-button" {...tooltipProps} {@attach attach}>
             <Avatar {...props} />
           </button>
         {/snippet}

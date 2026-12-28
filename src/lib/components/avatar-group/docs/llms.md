@@ -71,7 +71,7 @@ The `avatar` snippet renders each visible avatar. Spread `props` on the `Avatar`
 	{#snippet avatar({ props })}
 		<Tooltip withArrow content={props.name}>
 			{#snippet children(tooltipProps, attach)}
-				<button class="avatar-button" {...tooltipProps} {@attach attach}>
+				<button type="button" class="avatar-button" {...tooltipProps} {@attach attach}>
 					<Avatar {...props} />
 				</button>
 			{/snippet}

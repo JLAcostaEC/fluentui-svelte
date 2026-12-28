@@ -93,7 +93,7 @@
 	"avatar_group_description": "Un {#code}AvatarGroup{/code} muestra un grupo de personas como avatares.",
 	"avatar_group_layout_description": "{#code}stack{/code} superpone los avatares y recorta cada uno alrededor del siguiente. {#code}spread{/code} los separa con un espacio. {#code}pie{/code} reparte un círculo entre hasta tres avatares. {#code}stack-pie{/code} superpone los primeros {#code}max{/code} avatares y pone los tres siguientes en un pie al final. El resto va al botón {#code}+N{/code}.",
 	"avatar_group_layout_title": "Disposición",
-	"avatar_group_overflow_description": "Al pasar el mouse sobre el botón {#code}+N{/code} se muestran los nombres ocultos, o {#code}View more people{/code} cuando son más de tres. Al hacer click se abre la lista de personas ocultas. {#code}overflowTooltip{/code} cambia el texto del hover y {#code}overflowLabel{/code} el nombre accesible del botón.",
+	"avatar_group_overflow_description": "Al pasar el mouse sobre el botón {#code}+N{/code} se muestran los nombres ocultos, o {#code}View more people{/code} cuando son más de tres. Al hacer click se abre la lista de personas ocultas, que se recorre con las flechas. {#code}overflowTooltip{/code} cambia el texto del hover y {#code}overflowLabel{/code} el nombre accesible del botón.",
 	"avatar_group_overflow_title": "Desbordamiento",
 	"avatar_group_overview_description": "Muestra hasta {#code}max{/code} avatares y agrupa el resto en un botón {#code}+N{/code}. Dale al grupo un {#code}aria-label{/code}.",
 	"avatar_group_size_description": "{#code}size{/code} define el tamaño de cada avatar en píxeles. El valor por defecto es {#code}32{/code}.",

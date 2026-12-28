@@ -59,6 +59,27 @@ describe('overflow', () => {
 		await expect.element(overflow()).toHaveAttribute('aria-expanded', 'false');
 		await expect.poll(() => tooltip()).toBeNull();
 	});
+
+	it('goes through the list with the arrow keys and gives the focus back on Escape', async () => {
+		const people = Array.from({ length: 30 }, (_, i) => ({ name: `Person ${i}` }));
+		render(AvatarGroupTestWrapper, { items: people, max: 2 });
+		const focused = () => document.activeElement?.textContent?.trim();
+
+		await userEvent.tab();
+		await userEvent.keyboard('{Enter}');
+		await expect.poll(focused).toContain('Person 2');
+		await expect.element(page.getByRole('list')).toHaveAccessibleName('28 more people');
+
+		await userEvent.keyboard('{ArrowDown}');
+		await expect.poll(focused).toContain('Person 3');
+		await userEvent.keyboard('{End}');
+		await expect.poll(focused).toContain('Person 29');
+		expect(document.querySelector('.fs-avatar-group-list')!.scrollTop).toBeGreaterThan(0);
+
+		await userEvent.keyboard('{Escape}');
+		await expect.element(overflow()).toHaveFocus();
+		await expect.element(overflow()).toHaveAttribute('aria-expanded', 'false');
+	});
 });
 
 describe('layout', () => {
@@ -88,6 +109,13 @@ describe('layout', () => {
 		expect(getComputedStyle(parts[1].querySelector('.fs-avatar')!).maskImage).toContain('radial-gradient');
 		expect(getComputedStyle(parts[2].querySelector('.pie')!).maskImage).toContain('radial-gradient');
 		expect(left(parts[2]) - left(parts[1])).toBeLessThan(32);
+		await expect.element(overflow()).toHaveTextContent('+2');
+	});
+
+	it('truncates a fractional max', async () => {
+		render(AvatarGroupTestWrapper, { items: six, max: 1.5, layout: 'stack-pie' });
+		await expect.element(page.getByTestId('custom-1')).toBeInTheDocument();
+		expect(document.querySelectorAll('.pie .slice')).toHaveLength(3);
 		await expect.element(overflow()).toHaveTextContent('+2');
 	});
 

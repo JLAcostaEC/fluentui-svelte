@@ -86,3 +86,16 @@ describe('status', () => {
 		await expect.element(bar()).toHaveClass(/status-error/);
 	});
 });
+
+describe('success status', () => {
+	it('colors the track with the success token', async () => {
+		render(ProgressBar, { value: 100, status: 'success' });
+		await expect.element(bar()).toHaveClass(/status-success/);
+		const probe = document.createElement('div');
+		probe.style.color = 'var(--fs-system-success)';
+		document.body.appendChild(probe);
+		const track = document.querySelector('.progress-bar-track')!;
+		expect(getComputedStyle(track).fill).toBe(getComputedStyle(probe).color);
+		probe.remove();
+	});
+});

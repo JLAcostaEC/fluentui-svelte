@@ -24,7 +24,8 @@
   const statusCode = `
 <ProgressRing value={40} />
 <ProgressRing value={50} status="paused" />
-<ProgressRing value={75} status="error" />`;
+<ProgressRing value={75} status="error" />
+<ProgressRing value={100} status="success" />`;
 </script>
 
 ### {m.global_value()}
@@ -63,8 +64,9 @@
 
 <p><I18nMarkupMessage message={m.pring_status_description} /></p>
 
-<Showcase columns={3} minHeight="120px" code={statusCode}>
+<Showcase columns={4} minHeight="120px" code={statusCode}>
   <ProgressRing value={40} />
   <ProgressRing value={50} status="paused" />
   <ProgressRing value={75} status="error" />
+  <ProgressRing value={100} status="success" />
 </Showcase>

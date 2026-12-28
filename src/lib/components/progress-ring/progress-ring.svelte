@@ -133,6 +133,11 @@
 				stroke: var(--fs-system-critical);
 			}
 		}
+		&.status-success {
+			& .progress-ring-track {
+				stroke: var(--fs-system-success);
+			}
+		}
 	}
 	/*
 	 * Reduced motion swaps the spin for a pulse instead of shortening it — a 0ms spin is simply

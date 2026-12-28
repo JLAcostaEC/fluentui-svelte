@@ -1,6 +1,7 @@
 <script lang="ts">
   import { I18nMarkupMessage } from '@jlacostaec/paraglide-markup-svelte';
   import SvelteVirtualList from '@humanspeak/svelte-virtual-list';
+  import SearchRegular from 'fluentui-icons-svelte/SearchRegular.svelte';
   import { AutoSuggestBox, AutoSuggestBoxOption } from '#lib/index.js';
   import { fake } from '#site/fake.js';
   import Showcase from '#site/components/showcase/showcase.svelte';
@@ -18,10 +19,63 @@
   let filteredPeople = $state.raw(people);
   let selectedOptions = $state<{ id: string; value: string }[]>([]);
 
+  let search = $state<HTMLInputElement | null>(null);
+
+  const focusSearch = (e: KeyboardEvent) => {
+    if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'k') return;
+    e.preventDefault();
+    search?.focus();
+  };
+
   const shortcutCode = `
-<AutoSuggestBox placeholder="Search" contentAfter="Ctrl+K">
-  ...
-</AutoSuggestBox>`;
+<script lang="ts">
+  import SearchRegular from 'fluentui-icons-svelte/SearchRegular.svelte';
+  import { AutoSuggestBox, AutoSuggestBoxOption } from 'fluentui-svelte';
+
+  const fruits = [
+    { id: 'apple', name: 'Apple' },
+    { id: 'banana', name: 'Banana' },
+    { id: 'cherry', name: 'Cherry' }
+  ];
+
+  let search = $state<HTMLInputElement | null>(null);
+
+  const focusSearch = (e: KeyboardEvent) => {
+    if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'k') return;
+    e.preventDefault();
+    search?.focus();
+  };
+<\/script>
+
+\x3Csvelte:window onkeydown={focusSearch} />
+
+<AutoSuggestBox
+  bind:ref={search}
+  hideActionButtons
+  placeholder="Search"
+  aria-label="Search"
+  aria-keyshortcuts="Control+K Meta+K"
+  contentBefore={SearchRegular}
+>
+  {#snippet contentAfter()}
+    <kbd class="hint" aria-hidden="true">Ctrl+K</kbd>
+  {/snippet}
+  {#each fruits as fruit, index (fruit.id)}
+    <AutoSuggestBoxOption {index} id={fruit.id} value={fruit.name}>{fruit.name}</AutoSuggestBoxOption>
+  {/each}
+</AutoSuggestBox>
+
+\x3Cstyle>
+  .hint {
+    padding: 0.375rem 0.375rem;
+    border: 1px solid var(--fs-control-stroke-secondary);
+    border-radius: 0.25rem;
+    color: var(--fs-text-secondary);
+    font: inherit;
+    font-size: var(--fs-caption-font-size);
+    line-height: 1;
+  }
+\x3C/style>`;
 
   const openOnFocusCode = `
 <AutoSuggestBox openOnFocus placeholder="Choose a fruit...">
@@ -110,6 +164,8 @@
 <AutoSuggestBox shape="circular" aria-label="circular" placeholder="circular" />`;
 </script>
 
+<svelte:window onkeydown={focusSearch} />
+
 ### {m.global_shape()}
 
 <p><I18nMarkupMessage message={m.textual_input_shapes_description} /></p>
@@ -127,7 +183,17 @@
 <p><I18nMarkupMessage message={m.asb_shortcut_description} /></p>
 
 <Showcase columns={1} code={shortcutCode} minHeight="0" disablePanZoom showOverflow>
-  <AutoSuggestBox placeholder="Search" contentAfter="Ctrl+K">
+  <AutoSuggestBox
+    bind:ref={search}
+    hideActionButtons
+    placeholder="Search"
+    aria-label="Search"
+    aria-keyshortcuts="Control+K Meta+K"
+    contentBefore={SearchRegular}
+  >
+    {#snippet contentAfter()}
+      <kbd class="hint" aria-hidden="true">Ctrl+K</kbd>
+    {/snippet}
     {#each fruits as fruit, index (fruit.id)}
       <AutoSuggestBoxOption {index} id={fruit.id} value={fruit.name}>{fruit.name}</AutoSuggestBoxOption>
     {/each}
@@ -219,5 +285,14 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: 1.5rem;
     width: 100%;
+  }
+  .hint {
+    padding: 0.375rem 0.375rem;
+    border: 1px solid var(--fs-control-stroke-secondary);
+    border-radius: 0.25rem;
+    color: var(--fs-text-secondary);
+    font: inherit;
+    font-size: var(--fs-caption-font-size);
+    line-height: 1;
   }
 </style>

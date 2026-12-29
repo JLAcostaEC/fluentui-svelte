@@ -1,6 +1,6 @@
-import { tick } from 'svelte';
+import { flushSync, mount, tick, unmount } from 'svelte';
 import { page, userEvent } from 'vitest/browser';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import RichEditBoxTestWrapper from './RichEditBoxTestWrapper.svelte';
 import type { RichEditBoxProps } from '#lib/components/rich-edit-box/types.js';
@@ -67,6 +67,18 @@ describe('value', () => {
 		await selectAll();
 		await userEvent.keyboard('Bye');
 		await expect.element(value()).toHaveTextContent('<p>Bye</p>');
+	});
+
+	it('reads the format and the value together when they change while it loads', async () => {
+		const props = $state<RichEditBoxProps>({ value: 'Hello' });
+		const component = mount(RichEditBoxTestWrapper, { target: document.body, props });
+		onTestFinished(() => unmount(component));
+		flushSync();
+		Object.assign(props, { format: 'html', value: '<p><u>Hello</u></p>' });
+
+		await expect.element(box()).toHaveAttribute('contenteditable', 'true');
+		await expect.element(command('Underline')).toBeInTheDocument();
+		expect(box().element().innerHTML).toContain('<u>Hello</u>');
 	});
 
 	it('writes HTML, with the underline', async () => {
@@ -294,7 +306,7 @@ describe('tasks, tables and images', () => {
 		expect(uploadImage).toHaveBeenCalledTimes(2);
 	});
 
-	it.each(['readonly', 'unmounted'])('stops the uploads once it is %s', async (state) => {
+	it.each(['readonly', 'replaced', 'unmounted'])('stops the uploads once it is %s', async (state) => {
 		const report = vi.spyOn(window, 'reportError').mockImplementation(() => {});
 		const pending = Promise.withResolvers<string>();
 		const uploadImage = vi.fn(() => pending.promise);
@@ -311,11 +323,15 @@ describe('tasks, tables and images', () => {
 		if (state === 'readonly') {
 			await rerender({ readonly: true });
 			pending.resolve('/a.png');
+		} else if (state === 'replaced') {
+			await command('Replace').click();
+			pending.resolve('/a.png');
 		} else {
 			await unmount();
 			pending.reject(new Error('Too big'));
 		}
-		await new Promise((resolve) => setTimeout(resolve, 50));
+		await pending.promise.catch(() => {});
+		await tick();
 
 		expect(uploadImage).toHaveBeenCalledOnce();
 		expect(onChange).not.toHaveBeenCalled();

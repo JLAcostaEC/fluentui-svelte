@@ -58,7 +58,8 @@ const SafeCodeBlock = CodeBlock.extend({
 	renderMarkdown(node, helpers, context) {
 		const text = this.parent?.(node, helpers, context) ?? '';
 		const runs = helpers.renderChildren(node.content ?? []).match(/`{3,}/g) ?? [];
-		return text.replace(/^```|```$/g, '`'.repeat(Math.max(2, ...runs.map((run) => run.length)) + 1));
+		const longest = runs.reduce((max, run) => Math.max(max, run.length), 2);
+		return text.replace(/^```|```$/g, '`'.repeat(longest + 1));
 	}
 });
 

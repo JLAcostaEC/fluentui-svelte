@@ -10,7 +10,7 @@
 	import RichEditBoxToolbar from './rich-edit-box-toolbar.svelte';
 	import type { Editor } from '@tiptap/core';
 	import type { Transaction } from '@tiptap/pm/state';
-	import type { RichEditBoxCommand, RichEditBoxProps, RichEditBoxToolbarProps } from './types.ts';
+	import type { RichEditBoxCommand, RichEditBoxFormat, RichEditBoxProps, RichEditBoxToolbarProps } from './types.ts';
 
 	const FALLBACK_ID = $props.id();
 	const COMPONENT_NAME = 'rich-edit-box';
@@ -50,7 +50,8 @@
 	}: RichEditBoxProps = $props();
 
 	/** The editor keeps the format it was created with. */
-	const initialFormat = untrack(() => format);
+	let createdFormat = $state<RichEditBoxFormat>();
+	const contentFormat = $derived(createdFormat ?? format);
 
 	/** Tiptap is not reactive: every transaction bumps it, and what reads the editor reads it too. */
 	let revision = $state(1);
@@ -72,6 +73,8 @@
 
 	/** The value the editor shows, to tell the changes that come from outside. */
 	let shownValue: string;
+	/** How many times a value from outside replaced the document. */
+	let replacements = 0;
 
 	const native = new NativeField(
 		() => field,
@@ -85,7 +88,7 @@
 
 	const groups = $derived(
 		commands
-			.map((group) => group.filter((command) => initialFormat !== 'markdown' || command !== 'underline'))
+			.map((group) => group.filter((command) => contentFormat !== 'markdown' || command !== 'underline'))
 			.filter((group) => group.length)
 	);
 
@@ -141,7 +144,7 @@
 
 	function readContent(source: Editor) {
 		if (isBlank(source)) return '';
-		return initialFormat === 'markdown' ? source.getMarkdown() : source.getHTML();
+		return contentFormat === 'markdown' ? source.getMarkdown() : source.getHTML();
 	}
 
 	onMount(() => {
@@ -152,12 +155,13 @@
 			const { createEditor } = await import('./editor.ts');
 			if (destroyed || !ref) return;
 
+			createdFormat = format;
 			shownValue = value;
 			instance = await createEditor({
 				element: ref,
 				content: value,
 				editable,
-				format: initialFormat,
+				format: contentFormat,
 				extensions,
 				editorProps: {
 					handlePaste: (_, event) => takeImages(event.clipboardData),
@@ -192,10 +196,11 @@
 		if (!editor || next === shownValue) return;
 
 		shownValue = next;
+		replacements++;
 		untrack(() =>
 			editor?.commands.setContent(next, {
 				emitUpdate: false,
-				contentType: initialFormat
+				contentType: contentFormat
 			})
 		);
 	});
@@ -214,7 +219,7 @@
 		if (!editable) return false;
 		// Until the editor is created only the look matters, and there is nothing to undo.
 		if (!editor || !revision) return command !== 'undo' && command !== 'redo';
-		if (initialFormat === 'markdown' && command === 'underline') return false;
+		if (contentFormat === 'markdown' && command === 'underline') return false;
 
 		// Inside a table its button opens the table toolbar.
 		return (command === 'table' && isActive('table')) || COMMANDS[command].run(editor.can().chain()).run();
@@ -253,6 +258,9 @@
 		if (!editor || !uploadImage) return;
 
 		const target = editor;
+		const version = replacements;
+		const cancelled = () => target.isDestroyed || !editable || replacements !== version;
+
 		let place = at ?? target.state.selection.to;
 		const follow = ({ transaction }: { transaction: Transaction }) => (place = transaction.mapping.map(place));
 
@@ -260,11 +268,11 @@
 		target.on('transaction', follow);
 		try {
 			for (const file of files) {
-				if (target.isDestroyed || !editable) return;
+				if (cancelled()) return;
 
 				try {
 					const src = await uploadImage(file);
-					if (target.isDestroyed || !editable) return;
+					if (cancelled()) return;
 					if (src) insertImage(target, { src, alt: '' }, place);
 				} catch (error) {
 					// One that fails does not stop the rest.

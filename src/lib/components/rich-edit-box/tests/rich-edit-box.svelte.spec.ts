@@ -306,7 +306,7 @@ describe('tasks, tables and images', () => {
 		expect(uploadImage).toHaveBeenCalledTimes(2);
 	});
 
-	it.each(['readonly', 'replaced', 'unmounted'])('stops the uploads once it is %s', async (state) => {
+	it.each(['readonly', 'replaced', 'replaced at once', 'unmounted'])('stops the uploads once %s', async (state) => {
 		const report = vi.spyOn(window, 'reportError').mockImplementation(() => {});
 		const pending = Promise.withResolvers<string>();
 		const uploadImage = vi.fn(() => pending.promise);
@@ -319,10 +319,15 @@ describe('tasks, tables and images', () => {
 			.element()
 			.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
 		expect(uploadImage).toHaveBeenCalledOnce();
+		await tick();
 
 		if (state === 'readonly') {
 			await rerender({ readonly: true });
 			pending.resolve('/a.png');
+		} else if (state === 'replaced at once') {
+			pending.resolve('/a.png');
+			// An `await` would be too late: in development Svelte adds a step to it, as it does to the upload.
+			pending.promise.then(() => (command('Replace').element() as HTMLElement).click());
 		} else if (state === 'replaced') {
 			await command('Replace').click();
 			pending.resolve('/a.png');
@@ -335,6 +340,7 @@ describe('tasks, tables and images', () => {
 
 		expect(uploadImage).toHaveBeenCalledOnce();
 		expect(onChange).not.toHaveBeenCalled();
+		if (state.startsWith('replaced')) await expect.element(value()).toHaveTextContent('From outside');
 		report.mockRestore();
 	});
 

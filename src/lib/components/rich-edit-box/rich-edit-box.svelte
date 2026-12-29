@@ -182,7 +182,7 @@
 			});
 
 			editor = instance;
-		})();
+		})().catch(reportError);
 
 		return () => {
 			destroyed = true;
@@ -259,7 +259,9 @@
 
 		const target = editor;
 		const version = replacements;
-		const cancelled = () => target.isDestroyed || !editable || replacements !== version;
+		// The second check is for a value that has changed, but is not in the document yet.
+		const replaced = () => replacements !== version || (value ?? '') !== shownValue;
+		const cancelled = () => target.isDestroyed || !editable || replaced();
 
 		let place = at ?? target.state.selection.to;
 		const follow = ({ transaction }: { transaction: Transaction }) => (place = transaction.mapping.map(place));

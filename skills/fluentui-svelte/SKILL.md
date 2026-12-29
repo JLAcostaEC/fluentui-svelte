@@ -399,6 +399,7 @@ Folder, exports, status (only when the API may still change) and summary. Read
 - `progress-ring`: `ProgressRing`. A circular progress indicator that shows determinate or indeterminate progress, with paused and error states.
 - `radio-button`: `RadioButton`. A control for choosing a single option from a set of mutually exclusive choices.
 - `rating`: `Rating`. A control that lets users give a value to an item by selecting one of a row of stars.
+- `rich-edit-box`: `RichEditBox`. A text field for formatted text, with a toolbar above the text or over the selection, that reads and writes Markdown or HTML.
 - `scroll-bar`: `ScrollBar`. Lets users scroll content that overflows its container, with Fluent overlay scroll bars.
 - `segmented-control`: `SegmentedControl`, `SegmentedControlItem`. A compact single-selection control with text, icons and equal or content-sized segments.
 - `side-nav`: `SideNav`, `SideNavItem`, `SideNavBranch`. Collapsible app navigation with an icon rail, floating overlay, nested links, custom content and a pinned footer.

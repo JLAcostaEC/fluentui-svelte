@@ -1,0 +1,209 @@
+<script lang="ts">
+  import { Button, RichEditBox } from '#lib/index.js';
+  import Showcase from '#site/components/showcase/showcase.svelte';
+  import { m } from '#i18n/messages.js';
+  import { I18nMarkupMessage } from '@jlacostaec/paraglide-markup-svelte';
+
+  const text = 'This is **Body** text. Windows is personal: it adapts to the way I use my device.';
+
+  let markdown = $state('Some **bold** text');
+  let html = $state('<p>Some <strong>bold</strong> and <u>underlined</u> text</p>');
+
+  const content =
+    '- [x] Draft the plan\n- [ ] Review it\n\n| Item | Owner |\n| --- | --- |\n| Design | Ana |';
+
+  /** A real app would send the file to its server and return the address of the stored image. */
+  const uploadImage = async (file: File) => URL.createObjectURL(file);
+
+  const insertCode = `<script>
+  import { RichEditBox } from 'fluentui-svelte';
+
+  let value = $state(${JSON.stringify(content)});
+
+  // Send the file to your server and return the address of the stored image.
+  const uploadImage = async (file) => URL.createObjectURL(file);
+<\/script>
+
+<RichEditBox
+  bind:value
+  {uploadImage}
+  commands={[['bold', 'italic'], ['taskList', 'table', 'image']]}
+  style="min-width: min(30rem, 80vw)"
+  aria-label="Plan"
+/>`;
+
+  const variantCode = `<script>
+  import { RichEditBox } from 'fluentui-svelte';
+
+  let value = $state('${text}');
+<\/script>
+
+<RichEditBox bind:value aria-label="Notes" />
+<RichEditBox bind:value variant="compact" style="width: 20rem" aria-label="Notes" />`;
+
+  const formatCode = `<script>
+  import { RichEditBox } from 'fluentui-svelte';
+
+  let markdown = $state('Some **bold** text');
+  let html = $state('<p>Some <strong>bold</strong> and <u>underlined</u> text</p>');
+<\/script>
+
+<RichEditBox bind:value={markdown} aria-label="Markdown" />
+<code>{markdown}</code>
+
+<RichEditBox bind:value={html} format="html" aria-label="HTML" />
+<code>{html}</code>`;
+
+  const commandsCode = `<script>
+  import { RichEditBox } from 'fluentui-svelte';
+<\/script>
+
+<RichEditBox commands={[['bold', 'italic'], ['link']]} placeholder="Add a comment" aria-label="Comment" />`;
+
+  const toolbarCode = `<script>
+  import { Button, RichEditBox } from 'fluentui-svelte';
+<\/script>
+
+<RichEditBox commands={[['bold', 'italic', 'link']]} aria-label="Notes">
+  {#snippet toolbar({ editor, defaultToolbar })}
+    {@render defaultToolbar()}
+    <Button appearance="subtle" onclick={() => editor?.chain().focus().insertContent('Kind regards, Ana').run()}>
+      Add signature
+    </Button>
+  {/snippet}
+</RichEditBox>
+
+<RichEditBox aria-label="Notes">
+  {#snippet toolbar({ editor, isActive, isEnabled, run })}
+    <Button
+      appearance={isActive('bold') ? 'accent' : 'subtle'}
+      aria-pressed={isActive('bold')}
+      disabled={!isEnabled('bold')}
+      onclick={() => run('bold')}
+    >
+      Bold
+    </Button>
+    <Button appearance="subtle" onclick={() => run('link')}>Link</Button>
+    <span>{editor?.getText().length ?? 0} characters</span>
+  {/snippet}
+</RichEditBox>`;
+
+  const statesCode = `<script>
+  import { RichEditBox } from 'fluentui-svelte';
+
+  const value = '${text}';
+<\/script>
+
+<RichEditBox {value} commands={[['bold', 'italic', 'strike']]} disabled style="width: 16rem" aria-label="Notes" />
+<RichEditBox {value} readonly style="width: 16rem" aria-label="Notes" />`;
+</script>
+
+### {m.reb_variant_title()}
+
+<p><I18nMarkupMessage message={m.reb_variant_description} /></p>
+
+<Showcase columns={1} minHeight="200px" code={variantCode} disablePanZoom showOverflow>
+  <figure>
+    <RichEditBox value={text} aria-label="Notes" />
+    <figcaption>standard</figcaption>
+  </figure>
+  <figure>
+    <RichEditBox value={text} variant="compact" style="width: 20rem" aria-label="Notes" />
+    <figcaption>compact</figcaption>
+  </figure>
+</Showcase>
+
+### {m.reb_format_title()}
+
+<p><I18nMarkupMessage message={m.reb_format_description} /></p>
+
+<Showcase columns={1} minHeight="260px" code={formatCode} disablePanZoom showOverflow>
+  <figure>
+    <RichEditBox bind:value={markdown} aria-label="Markdown" />
+    <code>{markdown}</code>
+    <figcaption>markdown</figcaption>
+  </figure>
+  <figure>
+    <RichEditBox bind:value={html} format="html" aria-label="HTML" />
+    <code>{html}</code>
+    <figcaption>html</figcaption>
+  </figure>
+</Showcase>
+
+### {m.reb_insert_title()}
+
+<p><I18nMarkupMessage message={m.reb_insert_description} /></p>
+
+<Showcase columns={1} minHeight="280px" code={insertCode} disablePanZoom showOverflow>
+  <RichEditBox
+    value={content}
+    {uploadImage}
+    commands={[['bold', 'italic'], ['taskList', 'table', 'image']]}
+    style="min-width: min(30rem, 80vw)"
+    aria-label="Plan"
+  />
+</Showcase>
+
+### {m.reb_commands_title()}
+
+<p><I18nMarkupMessage message={m.reb_commands_description} /></p>
+
+<Showcase columns={1} minHeight="180px" code={commandsCode} disablePanZoom showOverflow>
+  <RichEditBox commands={[['bold', 'italic'], ['link']]} placeholder="Add a comment" aria-label="Comment" />
+</Showcase>
+
+### {m.reb_toolbar_title()}
+
+<p><I18nMarkupMessage message={m.reb_toolbar_description} /></p>
+
+<Showcase columns={1} minHeight="300px" code={toolbarCode} disablePanZoom showOverflow>
+  <figure>
+    <RichEditBox commands={[['bold', 'italic', 'link']]} aria-label="Notes">
+      {#snippet toolbar({ editor, defaultToolbar })}
+        {@render defaultToolbar()}
+        <Button appearance="subtle" onclick={() => editor?.chain().focus().insertContent('Kind regards, Ana').run()}>
+          Add signature
+        </Button>
+      {/snippet}
+    </RichEditBox>
+    <figcaption>defaultToolbar</figcaption>
+  </figure>
+  <figure>
+    <RichEditBox aria-label="Notes">
+      {#snippet toolbar({ editor, isActive, isEnabled, run })}
+        <Button
+          appearance={isActive('bold') ? 'accent' : 'subtle'}
+          aria-pressed={isActive('bold')}
+          disabled={!isEnabled('bold')}
+          onclick={() => run('bold')}
+        >
+          Bold
+        </Button>
+        <Button appearance="subtle" onclick={() => run('link')}>Link</Button>
+        <span>{editor?.getText().length ?? 0} characters</span>
+      {/snippet}
+    </RichEditBox>
+    <figcaption>run, isActive</figcaption>
+  </figure>
+</Showcase>
+
+### {m.reb_states_title()}
+
+<p><I18nMarkupMessage message={m.reb_states_description} /></p>
+
+<Showcase columns={2} minHeight="200px" code={statesCode} disablePanZoom showOverflow>
+  <figure>
+    <RichEditBox
+      value={text}
+      commands={[['bold', 'italic', 'strike']]}
+      disabled
+      style="width: 16rem"
+      aria-label="Notes"
+    />
+    <figcaption>disabled</figcaption>
+  </figure>
+  <figure>
+    <RichEditBox value={text} readonly style="width: 16rem" aria-label="Notes" />
+    <figcaption>readonly</figcaption>
+  </figure>
+</Showcase>

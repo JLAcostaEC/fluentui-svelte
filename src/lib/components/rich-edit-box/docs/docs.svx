@@ -1,0 +1,36 @@
+<script lang="ts">
+  import { RichEditBox } from '#lib/index.js';
+  import StatusBadge from '#site/components/status-badge/status-badge.svelte';
+  import DocsActions from '#site/components/docs/docs-actions.svelte';
+  import Showcase from '#site/components/showcase/showcase.svelte';
+  import { m } from '#i18n/messages.js';
+  import { I18nMarkupMessage } from '@jlacostaec/paraglide-markup-svelte';
+
+  let value = $state(
+    '## Release notes\n\nWrite with **bold**, *italic* and [links](https://fluentui-svelte.dev).\n\n- Lists too'
+  );
+</script>
+
+# RichEditBox <StatusBadge />
+
+<p><I18nMarkupMessage message={m.reb_description} /></p>
+
+<DocsActions />
+
+<p><I18nMarkupMessage message={m.reb_overview_description} /></p>
+
+<Showcase columns={1} minHeight="260px" autoCenter disablePanZoom showOverflow>
+  <RichEditBox bind:value aria-label="Release notes" />
+</Showcase>
+
+## {m.global_usage()}
+
+```svelte
+<script>
+	import { RichEditBox } from 'fluentui-svelte';
+
+	let value = $state('Hello **world**');
+</script>
+
+<RichEditBox bind:value aria-label="Notes" />
+```

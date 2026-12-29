@@ -4,6 +4,8 @@ export const optimizedDependencies = [
 	'@humanspeak/svelte-virtual-list',
 	'@jlacostaec/paraglide-markup-svelte',
 	'@tiptap/core',
+	'@tiptap/extension-code-block',
+	'@tiptap/extension-heading',
 	'@tiptap/extension-image',
 	'@tiptap/extension-link',
 	'@tiptap/extension-list',

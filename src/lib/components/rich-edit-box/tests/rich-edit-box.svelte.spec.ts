@@ -12,8 +12,9 @@ const value = () => page.getByTestId('value');
 
 /** Renders it and waits for the editor, which loads on demand. */
 async function setup(props: RichEditBoxProps & { customToolbar?: boolean } = {}) {
-	render(RichEditBoxTestWrapper, props);
+	const screen = await render(RichEditBoxTestWrapper, props);
 	await expect.element(box()).toHaveAttribute('contenteditable', props.disabled || props.readonly ? 'false' : 'true');
+	return screen;
 }
 
 async function selectAll() {
@@ -57,6 +58,15 @@ describe('value', () => {
 		await selectAll();
 		await command('Heading 1').click();
 		await expect.element(value()).toHaveTextContent('# Some **bold** text');
+	});
+
+	it('keeps the format it was created with', async () => {
+		const { rerender } = await setup({ format: 'html', value: '<p>Hello</p>' });
+		await rerender({ format: 'markdown' });
+
+		await selectAll();
+		await userEvent.keyboard('Bye');
+		await expect.element(value()).toHaveTextContent('<p>Bye</p>');
 	});
 
 	it('writes HTML, with the underline', async () => {
@@ -282,6 +292,34 @@ describe('tasks, tables and images', () => {
 			.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
 		await expect.poll(() => value().element().textContent).toContain('b.png');
 		expect(uploadImage).toHaveBeenCalledTimes(2);
+	});
+
+	it.each(['readonly', 'unmounted'])('stops the uploads once it is %s', async (state) => {
+		const report = vi.spyOn(window, 'reportError').mockImplementation(() => {});
+		const pending = Promise.withResolvers<string>();
+		const uploadImage = vi.fn(() => pending.promise);
+		const onChange = vi.fn();
+		const { rerender, unmount } = await setup({ uploadImage, onChange });
+
+		const clipboardData = new DataTransfer();
+		for (const name of ['a.png', 'b.png']) clipboardData.items.add(new File([name], name, { type: 'image/png' }));
+		box()
+			.element()
+			.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
+		expect(uploadImage).toHaveBeenCalledOnce();
+
+		if (state === 'readonly') {
+			await rerender({ readonly: true });
+			pending.resolve('/a.png');
+		} else {
+			await unmount();
+			pending.reject(new Error('Too big'));
+		}
+		await new Promise((resolve) => setTimeout(resolve, 50));
+
+		expect(uploadImage).toHaveBeenCalledOnce();
+		expect(onChange).not.toHaveBeenCalled();
+		report.mockRestore();
 	});
 
 	it('goes on with the next image when one fails', async () => {

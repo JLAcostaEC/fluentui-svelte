@@ -60,6 +60,23 @@ describe('Markdown', () => {
 		expect(after).toBe(before);
 	});
 
+	it.each([
+		'<p><a href="https://example.test/a)b">x</a></p>',
+		'<p><a href="https://example.test/a_(b)">x</a> y</p>',
+		'<p><a href="/a b\\c">x</a></p>',
+		'<img src="https://example.test/a)b.png" alt="a]b">',
+		'<img src="/a b.png" alt="[a] \\ \\] `b" title="c">',
+		'<pre><code>a\n```\nb</code></pre><p>c</p>',
+		'<pre><code class="language-md">````\na\n````</code></pre><p>c</p>',
+		'<h2>a<br>b</h2><p>c</p>',
+		'<h2><strong>a</strong><br><strong>b</strong></h2>',
+		'<h1>a #</h1>',
+		'<h1>C#</h1>'
+	])('keeps %s', async (html) => {
+		const { before, after } = await roundTrip(html);
+		expect(after).toBe(before);
+	});
+
 	it('escapes only what is needed', async () => {
 		const { markdown } = await roundTrip('<h1>Title</h1><p>#tag -5 1.5 a - b</p><ul><li><p>item</p></li></ul>');
 		expect(markdown).toBe('# Title\n\n#tag -5 1.5 a - b\n\n- item');

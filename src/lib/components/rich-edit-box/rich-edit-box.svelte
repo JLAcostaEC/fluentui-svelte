@@ -49,6 +49,9 @@
 		...attributes
 	}: RichEditBoxProps = $props();
 
+	/** The editor keeps the format it was created with. */
+	const initialFormat = untrack(() => format);
+
 	/** Tiptap is not reactive: every transaction bumps it, and what reads the editor reads it too. */
 	let revision = $state(1);
 
@@ -82,7 +85,7 @@
 
 	const groups = $derived(
 		commands
-			.map((group) => group.filter((command) => format !== 'markdown' || command !== 'underline'))
+			.map((group) => group.filter((command) => initialFormat !== 'markdown' || command !== 'underline'))
 			.filter((group) => group.length)
 	);
 
@@ -138,7 +141,7 @@
 
 	function readContent(source: Editor) {
 		if (isBlank(source)) return '';
-		return format === 'markdown' ? source.getMarkdown() : source.getHTML();
+		return initialFormat === 'markdown' ? source.getMarkdown() : source.getHTML();
 	}
 
 	onMount(() => {
@@ -154,7 +157,7 @@
 				element: ref,
 				content: value,
 				editable,
-				format,
+				format: initialFormat,
 				extensions,
 				editorProps: {
 					handlePaste: (_, event) => takeImages(event.clipboardData),
@@ -192,7 +195,7 @@
 		untrack(() =>
 			editor?.commands.setContent(next, {
 				emitUpdate: false,
-				contentType: format
+				contentType: initialFormat
 			})
 		);
 	});
@@ -211,7 +214,7 @@
 		if (!editable) return false;
 		// Until the editor is created only the look matters, and there is nothing to undo.
 		if (!editor || !revision) return command !== 'undo' && command !== 'redo';
-		if (format === 'markdown' && command === 'underline') return false;
+		if (initialFormat === 'markdown' && command === 'underline') return false;
 
 		// Inside a table its button opens the table toolbar.
 		return (command === 'table' && isActive('table')) || COMMANDS[command].run(editor.can().chain()).run();
@@ -257,9 +260,11 @@
 		target.on('transaction', follow);
 		try {
 			for (const file of files) {
+				if (target.isDestroyed || !editable) return;
+
 				try {
 					const src = await uploadImage(file);
-					if (target.isDestroyed) return;
+					if (target.isDestroyed || !editable) return;
 					if (src) insertImage(target, { src, alt: '' }, place);
 				} catch (error) {
 					// One that fails does not stop the rest.

@@ -1,5 +1,41 @@
 # fluentui-svelte
 
+## 0.10.0
+
+### Minor Changes
+
+- feat(AutoSuggestBox): add `contentBefore` and `contentAfter` ([#212](https://github.com/JLAcostaEC/fluentui-svelte/pull/212))
+
+- feat: add the `AvatarGroup` component, with `stack`, `spread` and `pie` layouts and a `+N` overflow button ([#213](https://github.com/JLAcostaEC/fluentui-svelte/pull/213))
+
+- feat(Button): add `size` with `small`, `medium` and `large` ([#209](https://github.com/JLAcostaEC/fluentui-svelte/pull/209))
+
+- feat(FluentUISvelte): export `getFluentUISvelteContext` to set reduced motion at runtime ([#208](https://github.com/JLAcostaEC/fluentui-svelte/pull/208))
+
+- feat(ProgressBar, ProgressRing): add the `success` status ([#210](https://github.com/JLAcostaEC/fluentui-svelte/pull/210))
+
+- feat: add the `RichEditBox` component ([#214](https://github.com/JLAcostaEC/fluentui-svelte/pull/214))
+
+- feat(Table): add `rowHeader` to `TableCell` to render a row header ([#211](https://github.com/JLAcostaEC/fluentui-svelte/pull/211))
+
+### Patch Changes
+
+- fix(Card): position only the floating selection checkbox, not every checkbox in the card ([#202](https://github.com/JLAcostaEC/fluentui-svelte/pull/202))
+
+- fix(Card): let a class passed to the card change its `display` ([#203](https://github.com/JLAcostaEC/fluentui-svelte/pull/203))
+
+- fix(Global CSS): make `class-darkmode.css` set `color-scheme` from the `dark` class ([#206](https://github.com/JLAcostaEC/fluentui-svelte/pull/206))
+
+- fix(DatePicker): add `locale` to format the month names ([#204](https://github.com/JLAcostaEC/fluentui-svelte/pull/204))
+
+- fix(Menu): handle the rejection of cancelled hover and context menu calls ([#201](https://github.com/JLAcostaEC/fluentui-svelte/pull/201))
+
+- fix(Menu): use the visible label as the item name and `secondaryContent` as its description ([#199](https://github.com/JLAcostaEC/fluentui-svelte/pull/199))
+
+- fix(NumberBox): add `increaseLabel`, `decreaseLabel` and `openLabel` to name the buttons ([#205](https://github.com/JLAcostaEC/fluentui-svelte/pull/205))
+
+- fix(Table): activate the only control of a focused cell with `Space` ([#207](https://github.com/JLAcostaEC/fluentui-svelte/pull/207))
+
 ## 0.9.2
 
 ### Patch Changes

@@ -276,6 +276,17 @@ export { default as Rating } from './components/rating/rating.svelte';
 export type { RatingProps } from './components/rating/types.js';
 // End Rating Component
 
+// Start RichEditBox Component
+export { default as RichEditBox } from './components/rich-edit-box/rich-edit-box.svelte';
+export type {
+	RichEditBoxProps,
+	RichEditBoxCommand,
+	RichEditBoxFormat,
+	RichEditBoxLabels,
+	RichEditBoxToolbarProps
+} from './components/rich-edit-box/types.js';
+// End RichEditBox Component
+
 // Start ScrollBar Component
 export { default as ScrollBar } from './components/scroll-bar/scroll-bar.svelte';
 export type { ScrollBarProps, ScrollBarGenerics } from './components/scroll-bar/types.js';

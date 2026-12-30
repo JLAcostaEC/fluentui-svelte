@@ -96,7 +96,7 @@ export function dispatchFieldEvents(
 }
 
 /** The ids of the labels of a native field, so the visible control that stands in for it is named by them. */
-export const labelIds = (field: HTMLInputElement | HTMLSelectElement | null | undefined) =>
+export const labelIds = (field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null | undefined) =>
 	Array.from(field?.labels ?? [], (label) => label.id)
 		.filter(Boolean)
 		.join(' ') || undefined;

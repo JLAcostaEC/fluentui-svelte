@@ -4102,6 +4102,144 @@
       },
       "source": "src/lib/components/rating/types.ts#RatingProps.wrapperRef"
     },
+    "generated_fs_rich_edit_box_props_props_commands": {
+      "en": "e42deb76",
+      "locales": {
+        "es": "e42deb76"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.commands"
+    },
+    "generated_fs_rich_edit_box_props_props_disabled": {
+      "en": "b99cb72f",
+      "locales": {
+        "es": "b99cb72f"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.disabled"
+    },
+    "generated_fs_rich_edit_box_props_props_editor": {
+      "en": "4ada5edb",
+      "locales": {
+        "es": "4ada5edb"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.editor"
+    },
+    "generated_fs_rich_edit_box_props_props_extensions": {
+      "en": "76db2b35",
+      "locales": {
+        "es": "76db2b35"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.extensions"
+    },
+    "generated_fs_rich_edit_box_props_props_format": {
+      "en": "35557820",
+      "locales": {
+        "es": "35557820"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.format"
+    },
+    "generated_fs_rich_edit_box_props_props_hide_toolbar": {
+      "en": "6ee3d8c1",
+      "locales": {
+        "es": "6ee3d8c1"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.hideToolbar"
+    },
+    "generated_fs_rich_edit_box_props_props_labels": {
+      "en": "e33632e5",
+      "locales": {
+        "es": "e33632e5"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.labels"
+    },
+    "generated_fs_rich_edit_box_props_props_on_change": {
+      "en": "abbb424c",
+      "locales": {
+        "es": "abbb424c"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.onChange"
+    },
+    "generated_fs_rich_edit_box_props_props_placeholder": {
+      "en": "f71110f3",
+      "locales": {
+        "es": "f71110f3"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.placeholder"
+    },
+    "generated_fs_rich_edit_box_props_props_readonly": {
+      "en": "b7712e9c",
+      "locales": {
+        "es": "b7712e9c"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.readonly"
+    },
+    "generated_fs_rich_edit_box_props_props_ref": {
+      "en": "e5503e0a",
+      "locales": {
+        "es": "e5503e0a"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.ref"
+    },
+    "generated_fs_rich_edit_box_props_props_resize": {
+      "en": "201eee8f",
+      "locales": {
+        "es": "201eee8f"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.resize"
+    },
+    "generated_fs_rich_edit_box_props_props_shape": {
+      "en": "80bf0800",
+      "locales": {
+        "es": "80bf0800"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.shape"
+    },
+    "generated_fs_rich_edit_box_props_props_toolbar": {
+      "en": "378ee7eb",
+      "locales": {},
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.toolbar"
+    },
+    "generated_fs_rich_edit_box_props_props_toolbar_offset": {
+      "en": "e587ba14",
+      "locales": {
+        "es": "e587ba14"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.toolbarOffset"
+    },
+    "generated_fs_rich_edit_box_props_props_upload_image": {
+      "en": "f8fc4481",
+      "locales": {
+        "es": "f8fc4481"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.uploadImage"
+    },
+    "generated_fs_rich_edit_box_props_props_value": {
+      "en": "9971a7c6",
+      "locales": {
+        "es": "9971a7c6"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.value"
+    },
+    "generated_fs_rich_edit_box_props_props_variant": {
+      "en": "ba18791c",
+      "locales": {
+        "es": "ba18791c"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.variant"
+    },
+    "generated_fs_rich_edit_box_props_props_wrapper_attributes": {
+      "en": "0a0dad7a",
+      "locales": {
+        "es": "0a0dad7a"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.wrapperAttributes"
+    },
+    "generated_fs_rich_edit_box_props_props_wrapper_ref": {
+      "en": "cd9a3eca",
+      "locales": {
+        "es": "cd9a3eca"
+      },
+      "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.wrapperRef"
+    },
     "generated_fs_scroll_bar_props_props_arrow_step": {
       "en": "dcf3f740",
       "locales": {

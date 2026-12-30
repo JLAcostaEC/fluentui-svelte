@@ -2,7 +2,7 @@ import { on } from 'svelte/events';
 import type { AriaAttributes } from 'svelte/elements';
 import { labelIds } from './utils.ts';
 
-type Field = HTMLInputElement | HTMLSelectElement;
+type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 type PointerEventName =
 	| 'click'

@@ -1,0 +1,255 @@
+<script lang="ts">
+  import CircleFilled from 'fluentui-icons-svelte/CircleFilled.svelte';
+  import { Stepper, StepperContent } from '#lib/index.js';
+  import Showcase from '#site/components/showcase/showcase.svelte';
+  import { m } from '#i18n/messages.js';
+  import { I18nMarkupMessage } from '@jlacostaec/paraglide-markup-svelte';
+
+  const appearances = ['accent', 'standard', 'subtle'] as const;
+  const sizes = ['small', 'medium', 'large'] as const;
+  const aligns = ['left', 'center', 'right'] as const;
+
+  /** Every code sample starts with the same imports, to run as pasted. */
+  const setup = `<script>
+  import { Stepper, StepperContent } from 'fluentui-svelte';
+<\/script>
+`;
+
+  const appearanceCode = `${setup}${appearances
+    .map(
+      (appearance) => `
+<Stepper activeStep={1} appearance="${appearance}" aria-label="Checkout">
+  <StepperContent title="Cart" />
+  <StepperContent title="Shipping" />
+  <StepperContent title="Payment" />
+</Stepper>`
+    )
+    .join('\n')}`;
+
+  const sizeCode = `${setup}${sizes
+    .map(
+      (size) => `
+<Stepper activeStep={1} size="${size}" titlePosition="inline" aria-label="Checkout">
+  <StepperContent title="Cart" subtitle="3 items" />
+  <StepperContent title="Shipping" subtitle="2 days" />
+  <StepperContent title="Payment" />
+</Stepper>`
+    )
+    .join('\n')}
+
+<Stepper activeStep={1} lineWidth={4} titlePosition="inline" aria-label="Checkout">
+  <StepperContent title="Cart" subtitle="3 items" />
+  <StepperContent title="Shipping" subtitle="2 days" />
+  <StepperContent title="Payment" />
+</Stepper>`;
+
+  const orientationCode = `${setup}
+<Stepper orientation="vertical" activeStep={1} aria-label="Checkout">
+  <StepperContent title="Cart">Check the items of your order.</StepperContent>
+  <StepperContent title="Shipping">Choose where to send it.</StepperContent>
+  <StepperContent title="Payment">Enter the details of your card.</StepperContent>
+</Stepper>
+
+<Stepper orientation="vertical" aria-label="Installation">
+  <StepperContent title="Install the package">Add it to the project.</StepperContent>
+  <StepperContent title="Import the styles">Load them in the root layout.</StepperContent>
+  <StepperContent title="Use a component">Import it where you need it.</StepperContent>
+</Stepper>`;
+
+  const titleCode = `${setup}
+<Stepper activeStep={1} titlePosition="inline" aria-label="Checkout">
+  <StepperContent title="Cart" subtitle="3 items" />
+  <StepperContent title="Shipping" subtitle="2 days" />
+  <StepperContent title="Payment" />
+</Stepper>
+
+<Stepper activeStep={1} orientation="vertical" aria-label="Checkout">
+  <StepperContent title="Cart" subtitle="3 items" />
+  <StepperContent title="Shipping" subtitle="2 days" />
+  <StepperContent title="Payment" />
+</Stepper>
+
+<Stepper activeStep={1} orientation="vertical" titlePosition="below" aria-label="Checkout">
+  <StepperContent title="Cart" subtitle="3 items" />
+  <StepperContent title="Shipping" subtitle="2 days" />
+  <StepperContent title="Payment" />
+</Stepper>`;
+
+  const alignCode = `${setup}${aligns
+    .map(
+      (align) => `
+<Stepper activeStep={1} titleAlign="${align}" aria-label="Checkout">
+  <StepperContent title="Cart" subtitle="3 items" />
+  <StepperContent title="Shipping" subtitle="2 days" />
+  <StepperContent title="Payment" />
+</Stepper>`
+    )
+    .join('\n')}`;
+
+  const iconCode = `<script>
+  import { Stepper, StepperContent } from 'fluentui-svelte';
+  import CircleFilled from 'fluentui-icons-svelte/CircleFilled.svelte';
+<\/script>
+
+<Stepper activeStep={0} appearance="standard" titlePosition="inline" hideNumbers aria-label="Document">
+  <StepperContent title="Draft" subtitle="12/17/2026" icon={CircleFilled} />
+  <StepperContent title="Validated" />
+  <StepperContent title="Sent" />
+  <StepperContent title="Signed" />
+</Stepper>`;
+
+  const statusCode = `${setup}
+<Stepper aria-label="Order">
+  <StepperContent title="Ordered" status="completed">Monday, 9:41</StepperContent>
+  <StepperContent title="Shipped" status="warning">Two days late</StepperContent>
+  <StepperContent title="Customs" status="error">A document is missing</StepperContent>
+  <StepperContent title="Delivered" status="pending" />
+</Stepper>`;
+</script>
+
+### {m.global_appearance()}
+
+<p><I18nMarkupMessage message={m.stepper_appearance_description} /></p>
+
+<Showcase columns={1} minHeight="0" code={appearanceCode} disablePanZoom showOverflow fluid>
+  {#each appearances as appearance (appearance)}
+    <figure>
+      <Stepper activeStep={1} {appearance} aria-label="Checkout">
+        <StepperContent title="Cart" />
+        <StepperContent title="Shipping" />
+        <StepperContent title="Payment" />
+      </Stepper>
+      <figcaption>{appearance}</figcaption>
+    </figure>
+  {/each}
+</Showcase>
+
+### {m.global_size()}
+
+<p><I18nMarkupMessage message={m.stepper_size_description} /></p>
+
+<Showcase columns={1} minHeight="0" code={sizeCode} disablePanZoom showOverflow fluid>
+  {#each sizes as size (size)}
+    <figure>
+      <Stepper activeStep={1} {size} titlePosition="inline" aria-label="Checkout">
+        <StepperContent title="Cart" subtitle="3 items" />
+        <StepperContent title="Shipping" subtitle="2 days" />
+        <StepperContent title="Payment" />
+      </Stepper>
+      <figcaption>{size}</figcaption>
+    </figure>
+  {/each}
+  <figure>
+    <Stepper activeStep={1} lineWidth={4} titlePosition="inline" aria-label="Checkout">
+      <StepperContent title="Cart" subtitle="3 items" />
+      <StepperContent title="Shipping" subtitle="2 days" />
+      <StepperContent title="Payment" />
+    </Stepper>
+    <figcaption>lineWidth=4</figcaption>
+  </figure>
+</Showcase>
+
+### {m.stepper_orientation_title()}
+
+<p><I18nMarkupMessage message={m.stepper_orientation_description} /></p>
+
+<Showcase columns={2} minHeight="0" code={orientationCode} disablePanZoom showOverflow fluid>
+  <figure>
+    <Stepper orientation="vertical" activeStep={1} aria-label="Checkout">
+      <StepperContent title="Cart">Check the items of your order.</StepperContent>
+      <StepperContent title="Shipping">Choose where to send it.</StepperContent>
+      <StepperContent title="Payment">Enter the details of your card.</StepperContent>
+    </Stepper>
+    <figcaption>vertical, activeStep</figcaption>
+  </figure>
+  <figure>
+    <Stepper orientation="vertical" aria-label="Installation">
+      <StepperContent title="Install the package">Add it to the project.</StepperContent>
+      <StepperContent title="Import the styles">Load them in the root layout.</StepperContent>
+      <StepperContent title="Use a component">Import it where you need it.</StepperContent>
+    </Stepper>
+    <figcaption>vertical</figcaption>
+  </figure>
+</Showcase>
+
+### {m.stepper_title_position_title()}
+
+<p><I18nMarkupMessage message={m.stepper_title_position_description} /></p>
+
+<Showcase columns={1} minHeight="0" code={titleCode} disablePanZoom showOverflow fluid>
+  <figure>
+    <Stepper activeStep={1} titlePosition="inline" aria-label="Checkout">
+      <StepperContent title="Cart" subtitle="3 items" />
+      <StepperContent title="Shipping" subtitle="2 days" />
+      <StepperContent title="Payment" />
+    </Stepper>
+    <figcaption>horizontal, inline</figcaption>
+  </figure>
+  <div class="columns">
+    <figure>
+      <Stepper activeStep={1} orientation="vertical" aria-label="Checkout">
+        <StepperContent title="Cart" subtitle="3 items" />
+        <StepperContent title="Shipping" subtitle="2 days" />
+        <StepperContent title="Payment" />
+      </Stepper>
+      <figcaption>vertical, inline</figcaption>
+    </figure>
+    <figure>
+      <Stepper activeStep={1} orientation="vertical" titlePosition="below" aria-label="Checkout">
+        <StepperContent title="Cart" subtitle="3 items" />
+        <StepperContent title="Shipping" subtitle="2 days" />
+        <StepperContent title="Payment" />
+      </Stepper>
+      <figcaption>vertical, below</figcaption>
+    </figure>
+  </div>
+</Showcase>
+
+### {m.stepper_title_align_title()}
+
+<p><I18nMarkupMessage message={m.stepper_title_align_description} /></p>
+
+<Showcase columns={1} minHeight="0" code={alignCode} disablePanZoom showOverflow fluid>
+  {#each aligns as align (align)}
+    <figure>
+      <Stepper activeStep={1} titleAlign={align} aria-label="Checkout">
+        <StepperContent title="Cart" subtitle="3 items" />
+        <StepperContent title="Shipping" subtitle="2 days" />
+        <StepperContent title="Payment" />
+      </Stepper>
+      <figcaption>{align}</figcaption>
+    </figure>
+  {/each}
+</Showcase>
+
+### {m.global_icon()}
+
+<p><I18nMarkupMessage message={m.stepper_icon_description} /></p>
+
+<Showcase columns={1} minHeight="0" code={iconCode} disablePanZoom showOverflow fluid>
+  <Stepper activeStep={0} appearance="standard" titlePosition="inline" hideNumbers aria-label="Document">
+    <StepperContent title="Draft" subtitle="12/17/2026" icon={CircleFilled} />
+    <StepperContent title="Validated" />
+    <StepperContent title="Sent" />
+    <StepperContent title="Signed" />
+  </Stepper>
+</Showcase>
+
+### {m.global_status()}
+
+<p><I18nMarkupMessage message={m.stepper_status_description} /></p>
+
+<Showcase columns={1} minHeight="0" code={statusCode} disablePanZoom showOverflow fluid>
+  <Stepper aria-label="Order">
+    <StepperContent title="Ordered" status="completed">Monday, 9:41</StepperContent>
+    <StepperContent title="Shipped" status="warning">Two days late</StepperContent>
+    <StepperContent title="Customs" status="error">A document is missing</StepperContent>
+    <StepperContent title="Delivered" status="pending" />
+  </Stepper>
+</Showcase>
+
+<style>
+  figure { margin: 0; width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .columns { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 2rem; }
+  figcaption { font-size: var(--fs-caption-font-size); color: var(--fs-text-secondary); }
+</style>

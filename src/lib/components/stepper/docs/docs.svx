@@ -1,0 +1,70 @@
+<script lang="ts">
+  import { Button, Stepper, StepperContent } from '#lib/index.js';
+  import StatusBadge from '#site/components/status-badge/status-badge.svelte';
+  import DocsActions from '#site/components/docs/docs-actions.svelte';
+  import Showcase from '#site/components/showcase/showcase.svelte';
+  import { m } from '#i18n/messages.js';
+  import { I18nMarkupMessage } from '@jlacostaec/paraglide-markup-svelte';
+
+  let activeStep = $state(1);
+</script>
+
+# Stepper <StatusBadge />
+<p><I18nMarkupMessage message={m.stepper_description} /></p>
+
+<DocsActions />
+
+<p><I18nMarkupMessage message={m.stepper_overview_description} /></p>
+
+<Showcase columns={1} minHeight="220px" disablePanZoom showOverflow fluid>
+  <div class="checkout">
+    <Stepper {activeStep} aria-label="Checkout">
+      <StepperContent title="Cart">Check the items of your order.</StepperContent>
+      <StepperContent title="Shipping">Choose where to send it.</StepperContent>
+      <StepperContent title="Payment">Enter the details of your card.</StepperContent>
+    </Stepper>
+    <div class="actions">
+      <Button appearance="standard" disabled={activeStep === 0} onclick={() => activeStep--}>Back</Button>
+      <Button disabled={activeStep === 3} onclick={() => activeStep++}>{activeStep < 2 ? 'Next' : 'Finish'}</Button>
+    </div>
+  </div>
+</Showcase>
+
+{m.stepper_required_components_description()}
+
+- `Stepper`: {m.stepper_component_stepper_description()}
+- `StepperContent`: {m.stepper_component_steppercontent_description()}
+
+## {m.global_usage()}
+
+<p><I18nMarkupMessage message={m.stepper_usage_description} /></p>
+
+```svelte
+<script>
+	import { Button, Stepper, StepperContent } from 'fluentui-svelte';
+
+	let activeStep = $state(1);
+</script>
+
+<Stepper {activeStep} aria-label="Checkout">
+	<StepperContent title="Cart">Check the items of your order.</StepperContent>
+	<StepperContent title="Shipping">Choose where to send it.</StepperContent>
+	<StepperContent title="Payment">Enter the details of your card.</StepperContent>
+</Stepper>
+
+<Button appearance="standard" disabled={activeStep === 0} onclick={() => activeStep--}>Back</Button>
+<Button disabled={activeStep === 3} onclick={() => activeStep++}>{activeStep < 2 ? 'Next' : 'Finish'}</Button>
+```
+
+<style>
+  .checkout {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+</style>

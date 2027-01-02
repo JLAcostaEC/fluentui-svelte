@@ -45,6 +45,7 @@ const descriptions: Record<string, () => string> = {
 	'side-nav': m.side_nav_description,
 	skeleton: m.skeleton_description,
 	slider: m.slider_description,
+	stepper: m.stepper_description,
 	'tab-view': m.tab_view_description,
 	table: m.table_description,
 	tag: m.tag_description,

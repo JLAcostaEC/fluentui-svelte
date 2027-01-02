@@ -315,6 +315,7 @@ optional `TitleBar` across the top, an optional `SideNav` and the `AppSurface` t
 | Section navigation                                     | `TopNav` (`bind:selectedValue`), `Breadcrumb`                                |
 | Status message                                         | `InfoBar`                                                                    |
 | Teach a feature, guided tour                           | `TeachingTip` + `TeachingTipHeader` (`bind:open`, `target`, `step`)          |
+| Steps of a process, wizard, order progress             | `Stepper` + `StepperContent title` (`activeStep`; you render the buttons)    |
 | App frame with title bar and side navigation           | `AppWindow` + `TitleBar` + `SideNav` + `AppSurface`                          |
 | Render content out of a clipped or stacked container   | `Portal` (`mountNode` element or selector, `document.body` by default)       |
 | Icon-only commands in a menu (cut, copy, paste)        | `MenuCommandBar` + `MenuCommandBarItem` inside a `MenuList`                  |
@@ -405,6 +406,7 @@ Folder, exports, status (only when the API may still change) and summary. Read
 - `side-nav`: `SideNav`, `SideNavItem`, `SideNavBranch`. Collapsible app navigation with an icon rail, floating overlay, nested links, custom content and a pinned footer.
 - `skeleton`: `Skeleton`. A placeholder that indicates where content will appear while it is loading.
 - `slider`: `Slider`. A control that lets users select a value from a continuous or discrete range by dragging a thumb along a track.
+- `stepper`: `Stepper`, `StepperContent`. A list of steps that shows the progress of a process, in a row or in a column.
 - `tab-view`: `TabView`, `TabViewTab`. A strip of document tabs, with icons, close buttons and a new tab button, that owns the selection and leaves the content to you.
 - `table`: `Table`, `TableHeader`, `TableHeaderCell`, `TableBody`, `TableRow`, `TableCell`, `TableSelectionCell`, `TableCellLayout`, `TableCellActions`. A low level set of primitives to display two dimensional data, with support for sorting, selection and custom cell layouts.
 - `tag`: `Tag`, `TagGroup`. A visual representation of an attribute, person or asset that can be dismissed, selected and grouped, with an interactive variant that carries a primary action.

@@ -305,6 +305,18 @@ export { default as Skeleton } from './components/skeleton/skeleton.svelte';
 export { default as Slider } from './components/slider/slider.svelte';
 // End Slider Component
 
+// Start Stepper Component
+export { default as Stepper } from './components/stepper/stepper.svelte';
+export { default as StepperContent } from './components/stepper/stepper-content.svelte';
+export type {
+	StepperProps,
+	StepperContentProps,
+	StepperStatus,
+	StepperTitleAlign,
+	StepperTitlePosition
+} from './components/stepper/types.js';
+// End Stepper Component
+
 // Start Table Component
 export { default as Table } from './components/table/table.svelte';
 export { default as TableHeader } from './components/table/table-header.svelte';

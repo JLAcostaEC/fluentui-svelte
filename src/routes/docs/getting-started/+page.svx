@@ -1,10 +1,8 @@
 <script lang="ts">
   import { I18nMarkupMessage } from '@jlacostaec/paraglide-markup-svelte';
   import { m } from '#i18n/messages.js';
-  import { Button, Card, InfoBar } from '#lib/index.js';
+  import { Button, Card, InfoBar, Stepper, StepperContent } from '#lib/index.js';
   import DocPanel from '#site/components/doc-panel/doc-panel.svelte';
-  import Steps from '#site/components/doc-steps/steps.svelte';
-  import Step from '#site/components/doc-steps/step.svelte';
   import Seo from '#site/components/seo/seo.svelte';
   import UsageExample from '#site/components/usage-example.svelte';
   import InstallOptions from '#site/components/docs/install-options.svelte';
@@ -71,8 +69,8 @@ import 'fluentui-svelte/media-darkmode.css'; /* Or:  import 'fluentui-svelte/cla
 
 <p class="fs-docs"><I18nMarkupMessage message={m.gs_icons_description} /></p>
 
-<Steps>
-<Step title={m.gs_icons_step_install()}>
+<Stepper orientation="vertical" class="guide-steps" aria-label={m.gs_icons_title()}>
+<StepperContent title={m.gs_icons_step_install()}>
 
 {m.gs_npm_label()}
 ```bash
@@ -89,8 +87,8 @@ yarn add -D fluentui-icons-svelte
 pnpm add -D fluentui-icons-svelte
 ```
 
-</Step>
-<Step title={m.gs_icons_step_use()}>
+</StepperContent>
+<StepperContent title={m.gs_icons_step_use()}>
 
 <p class="fs-docs">{m.gs_icons_usage_description()}</p>
 
@@ -104,8 +102,8 @@ pnpm add -D fluentui-icons-svelte
 
 <Button as="a" href="https://fluentui-icons-svelte.pages.dev/icons" target="_blank" rel="noreferrer" appearance="standard">{m.gs_icons_browse_button()}</Button>
 
-</Step>
-</Steps>
+</StepperContent>
+</Stepper>
 
 </DocPanel>
 
@@ -115,8 +113,8 @@ pnpm add -D fluentui-icons-svelte
 
 {m.gs_optional_font_description()}
 
-<Steps>
-<Step title={m.gs_font_step_download()}>
+<Stepper orientation="vertical" class="guide-steps" aria-label={m.gs_optional_font_title()}>
+<StepperContent title={m.gs_font_step_download()}>
 
 <p class="fs-docs"><I18nMarkupMessage message={m.gs_optional_font_download_description} /></p>
 
@@ -127,8 +125,8 @@ pnpm add -D fluentui-icons-svelte
   <li><a href="/fonts/selawik/SIL%20Open%20Font%20License.txt" download>{m.gs_optional_font_license_label()}</a></li>
 </ul>
 
-</Step>
-<Step title={m.gs_font_step_declare()}>
+</StepperContent>
+<StepperContent title={m.gs_font_step_declare()}>
 
 <p class="fs-docs"><I18nMarkupMessage message={m.gs_optional_font_configuration_description} /></p>
 
@@ -158,8 +156,8 @@ pnpm add -D fluentui-icons-svelte
 }
 ```
 
-</Step>
-<Step title={m.gs_font_step_import()}>
+</StepperContent>
+<StepperContent title={m.gs_font_step_import()}>
 
 <p class="fs-docs"><I18nMarkupMessage message={m.gs_optional_font_import_description} /></p>
 
@@ -171,8 +169,8 @@ import '../app.css';
 
 <p class="fs-docs"><I18nMarkupMessage message={m.gs_optional_font_fallback_note} /></p>
 
-</Step>
-</Steps>
+</StepperContent>
+</Stepper>
 
 </DocPanel>
 
@@ -288,6 +286,22 @@ pnpm add mode-watcher
     width: 100%;
     min-width: 0;
     overflow: hidden;
+  }
+  :global(.guide-steps .fs-stepper-content > .content) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    & > * {
+      max-width: 100%;
+    }
+    & p {
+      margin: 0;
+    }
+    & pre {
+      align-self: stretch;
+      margin: 0;
+    }
   }
   .example-pad { padding: 1.4rem; }
   .font-downloads {

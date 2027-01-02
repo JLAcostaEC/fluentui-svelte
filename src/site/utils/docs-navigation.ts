@@ -33,6 +33,7 @@ const categories = [
 			'flip-view',
 			'pips-pager',
 			'scroll-bar',
+			'stepper',
 			'tree-view'
 		]
 	},

@@ -4195,7 +4195,9 @@
     },
     "generated_fs_rich_edit_box_props_props_toolbar": {
       "en": "378ee7eb",
-      "locales": {},
+      "locales": {
+        "es": "378ee7eb"
+      },
       "source": "src/lib/components/rich-edit-box/types.ts#RichEditBoxProps.toolbar"
     },
     "generated_fs_rich_edit_box_props_props_toolbar_offset": {
@@ -5016,6 +5018,142 @@
         "es": "ec947643"
       },
       "source": "src/lib/components/button/types.ts#SplitButtonProps.wrapperRef"
+    },
+    "generated_fs_stepper_content_props_props_children": {
+      "en": "0dc95eb4",
+      "locales": {
+        "es": "0dc95eb4"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperContentProps.children"
+    },
+    "generated_fs_stepper_content_props_props_hide_number": {
+      "en": "7aac8513",
+      "locales": {
+        "es": "7aac8513"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperContentProps.hideNumber"
+    },
+    "generated_fs_stepper_content_props_props_icon": {
+      "en": "1040f20a",
+      "locales": {
+        "es": "1040f20a"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperContentProps.icon"
+    },
+    "generated_fs_stepper_content_props_props_ref": {
+      "en": "8f475c98",
+      "locales": {
+        "es": "8f475c98"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperContentProps.ref"
+    },
+    "generated_fs_stepper_content_props_props_status": {
+      "en": "a652407f",
+      "locales": {},
+      "source": "src/lib/components/stepper/types.ts#StepperContentProps.status"
+    },
+    "generated_fs_stepper_content_props_props_subtitle": {
+      "en": "fc19278d",
+      "locales": {
+        "es": "fc19278d"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperContentProps.subtitle"
+    },
+    "generated_fs_stepper_content_props_props_title": {
+      "en": "16c3e716",
+      "locales": {
+        "es": "16c3e716"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperContentProps.title"
+    },
+    "generated_fs_stepper_props_props_active_step": {
+      "en": "c3c07307",
+      "locales": {
+        "es": "c3c07307"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperProps.activeStep"
+    },
+    "generated_fs_stepper_props_props_appearance": {
+      "en": "142a9fc6",
+      "locales": {
+        "es": "142a9fc6"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperProps.appearance"
+    },
+    "generated_fs_stepper_props_props_children": {
+      "en": "811b71ea",
+      "locales": {
+        "es": "811b71ea"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperProps.children"
+    },
+    "generated_fs_stepper_props_props_completed_label": {
+      "en": "2862c9e6",
+      "locales": {
+        "es": "2862c9e6"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperProps.completedLabel"
+    },
+    "generated_fs_stepper_props_props_error_label": {
+      "en": "42417fb1",
+      "locales": {
+        "es": "42417fb1"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperProps.errorLabel"
+    },
+    "generated_fs_stepper_props_props_hide_numbers": {
+      "en": "17192282",
+      "locales": {
+        "es": "17192282"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperProps.hideNumbers"
+    },
+    "generated_fs_stepper_props_props_line_width": {
+      "en": "058dc7ec",
+      "locales": {
+        "es": "058dc7ec"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperProps.lineWidth"
+    },
+    "generated_fs_stepper_props_props_orientation": {
+      "en": "6326c421",
+      "locales": {
+        "es": "6326c421"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperProps.orientation"
+    },
+    "generated_fs_stepper_props_props_ref": {
+      "en": "ebccb8ce",
+      "locales": {
+        "es": "ebccb8ce"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperProps.ref"
+    },
+    "generated_fs_stepper_props_props_size": {
+      "en": "e694aa6f",
+      "locales": {
+        "es": "e694aa6f"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperProps.size"
+    },
+    "generated_fs_stepper_props_props_title_align": {
+      "en": "33f8c6f3",
+      "locales": {
+        "es": "33f8c6f3"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperProps.titleAlign"
+    },
+    "generated_fs_stepper_props_props_title_position": {
+      "en": "d79e3482",
+      "locales": {
+        "es": "d79e3482"
+      },
+      "source": "src/lib/components/stepper/types.ts#StepperProps.titlePosition"
+    },
+    "generated_fs_stepper_props_props_warning_label": {
+      "en": "30f83b76",
+      "locales": {},
+      "source": "src/lib/components/stepper/types.ts#StepperProps.warningLabel"
     },
     "generated_fs_tab_view_props_props_active_tab": {
       "en": "a0ef8871",
